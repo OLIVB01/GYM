@@ -150,9 +150,32 @@
   .presets button.stop{background:#7a2f2f}
   .rest .close{color:#93a09a;font-size:22px;padding:4px 8px}
   .restfab{position:fixed;right:14px;bottom:16px;z-index:50;background:var(--green);color:#fff;border-radius:14px;padding:12px 15px;font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 6px 18px rgba(19,122,86,.4);display:flex;align-items:center;gap:6px}
+
+  .login{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}
+  body.authed .login{display:none}
+  .login-card{max-width:360px;width:100%;text-align:center;color:#fff}
+  .login-brand{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:44px;letter-spacing:.02em;line-height:1}
+  .login-brand span{color:var(--green)}
+  .login-sub{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#93a09a;margin-top:8px}
+  .login-desc{font-size:14px;color:#c8d0c9;margin:22px 0 22px;line-height:1.5}
+  .login-btn{width:100%;background:var(--green);color:#fff;font-family:var(--display);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;padding:16px;border-radius:13px}
+  .login-btn:active{transform:scale(.99)}
+  .login-verify{font-size:13px;color:#93a09a;margin-top:16px}
+  .login-msg{font-size:13px;color:#FF8B6B;margin-top:14px;min-height:18px;line-height:1.4}
 </style>
 </head>
 <body>
+
+<div class="login" id="login">
+  <div class="login-card">
+    <div class="login-brand">MI <span>RUTINA</span></div>
+    <div class="login-sub">Glúteo · Pierna · Definición</div>
+    <p class="login-desc">Inicia sesión para ver tu rutina y que tu progreso se sincronice en todos tus dispositivos.</p>
+    <button class="login-btn" id="loginGoogle" style="display:none">Iniciar sesión con Google</button>
+    <div class="login-verify" id="loginVerify">Verificando sesión…</div>
+    <div class="login-msg" id="loginMsg"></div>
+  </div>
+</div>
 
 <div class="top">
   <div class="wrap">
@@ -415,7 +438,7 @@ function addExercise(){
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-day]");if(!b)return;cur=+b.getAttribute("data-day");render();});
 
 document.getElementById("saveBtn").addEventListener("click",function(){
-  if(cur<0)return;var list=dayList(cur),draft=getDraft(cur),saved=0;
+  if(cur<0){var b0=this,o0=b0.textContent;b0.textContent="Elegí un día arriba (Lun–Sáb)";setTimeout(function(){b0.textContent=o0;},1700);return;}var list=dayList(cur),draft=getDraft(cur),saved=0;
   list.forEach(function(ex){var st=draft[ex.id],sum="";
     if(ex.cardio){if(st.min)sum=st.min+" min";}
     else{sum=st.sets.filter(function(s){return s.r||s.w;}).map(function(s){return (s.w?s.w+"kg×":"")+(s.r||"?");}).join(", ");}
@@ -505,15 +528,32 @@ window.__cloudSave=function(){
   },1200);
 };
 
+const loginGoogle=document.getElementById("loginGoogle");
+const loginVerify=document.getElementById("loginVerify");
+const loginMsg=document.getElementById("loginMsg");
+function showLoginError(e){ if(loginMsg)loginMsg.textContent=(e&&e.code)?("Error: "+e.code):"No se pudo iniciar sesión. Intentá de nuevo."; }
+function doSignIn(){
+  if(!auth)return;
+  if(loginMsg)loginMsg.textContent="";
+  signInWithPopup(auth,provider).catch(function(err){
+    if(err&&(err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request"||err.code==="auth/operation-not-supported-in-this-environment")){
+      try{ signInWithRedirect(auth,provider); }catch(e){ showLoginError(e); }
+    } else { showLoginError(err); }
+  });
+}
+
 if(auth){
-  getRedirectResult(auth).catch(function(){});
+  getRedirectResult(auth).catch(function(e){ showLoginError(e); });
+  if(loginGoogle) loginGoogle.addEventListener("click",doSignIn);
   if(authBtn) authBtn.addEventListener("click",function(){
     if(user){ signOut(auth); }
-    else { signInWithPopup(auth,provider).catch(function(){ try{ signInWithRedirect(auth,provider); }catch(e){} }); }
+    else { doSignIn(); }
   });
   onAuthStateChanged(auth, async function(u){
     user=u;
+    if(loginVerify) loginVerify.style.display="none";
     if(u){
+      document.body.classList.add("authed");
       ref=doc(db,"users",u.uid);
       setStatus("Sincronizado: "+(u.displayName||u.email||"cuenta"),true);
       let cloud=null;
@@ -530,10 +570,16 @@ if(auth){
         if(j===lastJSON)return; lastJSON=j; applyLocal(data);
       });
     } else {
+      document.body.classList.remove("authed");
+      if(loginGoogle) loginGoogle.style.display="";
       setStatus("Solo en este dispositivo",false);
       if(unsub){unsub();unsub=null;} ref=null;
     }
   });
+} else {
+  if(loginVerify) loginVerify.style.display="none";
+  if(loginGoogle) loginGoogle.style.display="";
+  if(loginMsg) loginMsg.textContent="No se pudo cargar Firebase. Revisá tu conexión e intentá de nuevo.";
 }
 </script>
 </body>
