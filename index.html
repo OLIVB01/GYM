@@ -132,6 +132,10 @@
   .reset{background:#fff;border:1px solid var(--line);color:var(--muted)}
   .restore{display:block;width:100%;text-align:center;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:underline;background:none;padding:6px}
   .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5;padding:0 6px}
+  .syncrow{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap;justify-content:center}
+  .syncbtn{font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:11px 16px;border-radius:11px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .syncbtn.on{background:var(--green-soft);border-color:#BFE0D0;color:var(--green-d)}
+  .syncstatus{font-size:12px;color:var(--muted)}
 
   .rest-screen{text-align:center;padding:40px 20px;color:var(--muted)}
   .rest-screen h2{font-family:var(--display);font-size:34px;color:var(--ink);text-transform:uppercase;margin-bottom:8px}
@@ -174,6 +178,10 @@
     <button class="reset" id="resetBtn">Reiniciar día</button>
   </div>
   <button class="restore" id="restoreBtn">Restaurar ejercicios originales de este día</button>
+  <div class="syncrow">
+    <button class="syncbtn" id="authBtn">☁️ Sincronizar con Google</button>
+    <span class="syncstatus" id="authStatus">Solo en este dispositivo</span>
+  </div>
   <p class="note" id="storeNote"></p>
 </div>
 
@@ -273,7 +281,7 @@ var WD=["Lun","Mar","Mié","Jue","Vie","Sáb"];
 /* ===== STORAGE ===== */
 var KEY="gymtrack_v3",canStore=true;
 function loadDB(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):{};}catch(e){canStore=false;return{};}}
-function saveDB(){if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){canStore=false;}}
+function saveDB(){if(canStore){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){canStore=false;}}if(window.__cloudSave)window.__cloudSave();}
 var DB=loadDB();
 DB.drafts=DB.drafts||{};DB.history=DB.history||{};DB.custom=DB.custom||{};
 
@@ -446,6 +454,87 @@ Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-s]"
   document.getElementById("storeNote").innerHTML=canStore?"Tu progreso y tus ejercicios se guardan en este dispositivo. Para usarlo como app: abrilo en el navegador del celular y tocá <b>Compartir → Agregar a pantalla de inicio</b>.":"⚠️ El guardado no está activo en esta vista. Descargá el archivo y abrilo en el navegador de tu celular para que registre tu progreso.";
   render();
 })();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBeS6SnEmO79QQ6RfaSphZI_6nOI6QHM-o",
+  authDomain: "gym-oli.firebaseapp.com",
+  projectId: "gym-oli",
+  storageBucket: "gym-oli.firebasestorage.app",
+  messagingSenderId: "1070556113605",
+  appId: "1:1070556113605:web:b18fd8f02404d661bd9eac",
+  measurementId: "G-2JXYSDX4MG"
+};
+
+const KEY="gymtrack_v3";
+const authBtn=document.getElementById("authBtn");
+const authStatus=document.getElementById("authStatus");
+function setStatus(t,on){ if(authStatus)authStatus.textContent=t; if(authBtn){authBtn.textContent=on?"Cerrar sesión":"☁️ Sincronizar con Google";authBtn.classList.toggle("on",!!on);} }
+
+let app,auth,db,provider,user=null,ref=null,unsub=null,lastJSON="";
+try{
+  app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getFirestore(app);
+  provider=new GoogleAuthProvider();
+}catch(e){ setStatus("Firebase no disponible",false); }
+
+function slice(){ const D=window.DB||{}; return {drafts:D.drafts||{},history:D.history||{},custom:D.custom||{}}; }
+function applyLocal(nd){
+  if(!window.DB)return;
+  window.DB.drafts=nd.drafts||{}; window.DB.history=nd.history||{}; window.DB.custom=nd.custom||{};
+  try{localStorage.setItem(KEY,JSON.stringify(window.DB));}catch(e){}
+  const ae=document.activeElement;
+  if(window.render && !(ae&&(ae.tagName==="INPUT"||ae.tagName==="SELECT"))) window.render();
+}
+function mergeObj(a,b){ return Object.assign({},a||{},b||{}); }
+
+let saveTimer=null;
+window.__cloudSave=function(){
+  if(!user||!ref)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async function(){
+    const payload=slice(), j=JSON.stringify(payload);
+    if(j===lastJSON)return; lastJSON=j;
+    try{ await setDoc(ref,{db:payload,updated:Date.now()}); }catch(e){ console.warn("cloud save",e); }
+  },1200);
+};
+
+if(auth){
+  getRedirectResult(auth).catch(function(){});
+  if(authBtn) authBtn.addEventListener("click",function(){
+    if(user){ signOut(auth); }
+    else { signInWithPopup(auth,provider).catch(function(){ try{ signInWithRedirect(auth,provider); }catch(e){} }); }
+  });
+  onAuthStateChanged(auth, async function(u){
+    user=u;
+    if(u){
+      ref=doc(db,"users",u.uid);
+      setStatus("Sincronizado: "+(u.displayName||u.email||"cuenta"),true);
+      let cloud=null;
+      try{ const snap=await getDoc(ref); if(snap.exists())cloud=snap.data().db||null; }catch(e){ console.warn(e); }
+      const local=slice();
+      const merged = cloud ? {drafts:mergeObj(local.drafts,cloud.drafts),history:mergeObj(local.history,cloud.history),custom:mergeObj(local.custom,cloud.custom)} : local;
+      lastJSON=JSON.stringify(merged);
+      applyLocal(merged);
+      try{ await setDoc(ref,{db:merged,updated:Date.now()}); }catch(e){ console.warn(e); }
+      if(unsub)unsub();
+      unsub=onSnapshot(ref,function(snap){
+        if(!snap.exists())return; const data=snap.data().db; if(!data)return;
+        const j=JSON.stringify({drafts:data.drafts||{},history:data.history||{},custom:data.custom||{}});
+        if(j===lastJSON)return; lastJSON=j; applyLocal(data);
+      });
+    } else {
+      setStatus("Solo en este dispositivo",false);
+      if(unsub){unsub();unsub=null;} ref=null;
+    }
+  });
+}
 </script>
 </body>
 </html>
