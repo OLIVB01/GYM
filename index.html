@@ -72,6 +72,7 @@
   .b.tgt{background:var(--green-soft);color:var(--green-d)}
   .b.card{background:var(--green);color:#fff}
   .b.mine{background:#F0E7F5;color:#7A4C8A}
+  .b.warm{background:#ECEAF6;color:#5B4B8A}
   .chev{width:30px;height:30px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);font-size:13px;transition:transform .2s}
   .ex.open .chev{transform:rotate(180deg)}
   .last{font-size:12px;color:var(--muted);padding:0 14px 10px 50px;margin-top:-4px}
@@ -154,6 +155,7 @@
     <div class="brand">
       <div><h1>Mi Rutina</h1><span class="date" id="today"></span></div>
       <div class="sess">
+        <button id="notifBtn" title="Activar avisos">🔔</button>
         <button id="sessBtn" class="go">▶</button>
         <div class="t" id="sessT">0:00</div>
         <button id="sessReset">↺</button>
@@ -195,6 +197,7 @@ function yt(t){return "https://www.youtube.com/results?search_query="+encodeURIC
 
 var PLAN=[
  {name:"Glúteo e isquios",focus:"Glúteo",glute:true,ex:[
+   {n:"Calentamiento + activación de glúteo",cardio:true,warm:true,mins:"5-8",cue:"5 min de bici o caminadora + puente con banda 2×20 y abducción con banda 2×20. Despierta el glúteo para trabajar mejor y cuidar la lumbar."},
    {n:"Hip thrust con barra",tags:["fund","glute"],sets:4,reps:"8-12",cue:"Empujá con el talón, pausá 1s arriba y apretá el glúteo. 2 series de calentamiento suaves antes de las pesadas.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"Desde el piso si el banco está ocupado.",altImg:"Barbell_Glute_Bridge"},
    {n:"Peso muerto rumano (RDL)",tags:["fund"],sets:3,reps:"8-10",cue:"Cadera atrás, espalda recta, sentí el estiramiento del isquio. Subís apretando glúteo.",img:"Romanian_Deadlift",alt:"Good morning con barra",altCue:"Mismo patrón, más ligero.",altImg:"Good_Morning"},
    {n:"Zancadas caminando c/ mancuernas",tags:["glute"],sets:3,reps:"10-12",cue:"Paso largo y torso al frente = más glúteo. 10-12 por pierna. BI-SERIE con la búlgara si querés ahorrar tiempo.",img:"Dumbbell_Lunges",alt:"Zancada hacia atrás",altCue:"Más estable.",altImg:"Dumbbell_Rear_Lunge"},
@@ -203,9 +206,12 @@ var PLAN=[
    {n:"Curl femoral tumbado",tags:[],sets:3,reps:"12-15",cue:"DROP-SET en la última: hacés 12, bajás el peso a la mitad y seguís al fallo. Apretá arriba, bajá lento.",img:"Lying_Leg_Curls",alt:"Curl femoral sentado",altCue:"",altImg:"Seated_Leg_Curl"},
    {n:"Hiperextensión (glúteo/lumbar)",tags:["glute"],sets:3,reps:"12-15",cue:"Redondeá un poco arriba y apretá glúteo, no arquees la lumbar. Podés abrazar un disco al pecho.",img:"Hyperextensions_Back_Extensions",alt:"Hiperextensión inversa",altCue:"Levantás las piernas en vez del torso.",altImg:"Reverse_Hyperextension"},
    {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"Finisher. Pierna atrás y arriba, sin arquear la espalda. 12-15 por pierna.",img:"Glute_Kickback",alt:"Patada en polea a una pierna",altCue:"",altImg:"One-Legged_Cable_Kickback"},
+   {n:"Elevación de piernas colgado",tags:["core"],sets:3,reps:"12-15",cue:"Abdomen bajo. Subí sin balanceo, bajá lento. Anotá reps o segundos.",img:"Hanging_Leg_Raise",alt:"Elevación de piernas tumbado",altCue:"",altImg:"Flat_Bench_Lying_Leg_Raise"},
+   {n:"Plancha",tags:["core"],sets:3,reps:"40s",cue:"Cuerpo recto, abdomen y glúteo apretados. Anotá los segundos en 'reps'. Sin oblicuos pesados: cuida la cintura.",img:"Plank",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
    {n:"Caminata inclinada (LISS)",cardio:true,mins:"15-20",cue:"Inclinación 8-12%, ritmo que te deje respirar. No te roba pierna."}
  ]},
  {name:"Superior — empuje",focus:"V-taper",ex:[
+   {n:"Calentamiento + movilidad de hombro",cardio:true,warm:true,mins:"5",cue:"5 min de cardio ligero + círculos de hombro y una serie de aproximación del primer ejercicio."},
    {n:"Press militar con mancuernas",tags:["fund"],sets:4,reps:"8-12",cue:"Codos algo al frente, subí sin arquear. Hombro grande = cintura chica.",img:"Dumbbell_Shoulder_Press",alt:"Press Arnold",altCue:"El clásico de Arnold: rotás al subir.",altImg:"Arnold_Dumbbell_Press"},
    {n:"Elevaciones laterales",tags:[],sets:4,reps:"10+12",cue:"BI-SERIE: 10 con rango completo + 12 parciales de abajo al medio. Lo más importante para la V. Sin balanceo.",img:"Side_Lateral_Raise",alt:"Elevación lateral en polea",altCue:"",altImg:"Cable_Seated_Lateral_Raise"},
    {n:"Press inclinado con mancuernas",tags:[],sets:3,reps:"10-12",cue:"Banco a 30°, bajá controlado, no rebotes.",img:"Incline_Dumbbell_Press",alt:"Press inclinado con barra",altCue:"",altImg:"Barbell_Incline_Bench_Press_-_Medium_Grip"},
@@ -217,6 +223,7 @@ var PLAN=[
    {n:"HIIT bici o stairmaster",cardio:true,opt:true,mins:"10",cue:"Opcional. 30s fuerte / 60s suave. Solo en día de superior."}
  ]},
  {name:"Cuádriceps y glúteo",focus:"Glúteo",glute:true,ex:[
+   {n:"Calentamiento + activación",cardio:true,warm:true,mins:"5-8",cue:"5 min de cardio + sentadillas al peso corporal 2×15 y activación de glúteo con banda. Prepara rodilla y cadera."},
    {n:"Sentadilla",tags:["fund"],sets:4,reps:"8-12",cue:"Bajá controlado bajo el paralelo, rodillas afuera, pecho arriba. 2 series de calentamiento antes.",img:"Barbell_Squat",alt:"Hack squat",altCue:"Más estable, mucho cuádriceps.",altImg:"Hack_Squat"},
    {n:"Prensa de piernas",tags:["fund"],sets:4,reps:"15-15-12-10",cue:"Pies altos y anchos = más glúteo. Estilo 7x10x20 opcional: 7 abajo, 7 arriba, 7 completas para bombear.",img:"Leg_Press",alt:"Sentadilla goblet",altCue:"",altImg:"Goblet_Squat"},
    {n:"Sentadilla búlgara",tags:["glute"],sets:3,reps:"10-12",cue:"Torso al frente para más glúteo. 10-12 por pierna.",img:"Split_Squat_with_Dumbbells",alt:"Zancada hacia atrás",altCue:"",altImg:"Dumbbell_Rear_Lunge"},
@@ -225,9 +232,12 @@ var PLAN=[
    {n:"Curl femoral sentado",tags:[],sets:3,reps:"12-15",cue:"Para equilibrar la pierna. Apretá abajo, controlá la subida.",img:"Seated_Leg_Curl",alt:"Curl femoral tumbado",altCue:"",altImg:"Lying_Leg_Curls"},
    {n:"Hip thrust (extra glúteo)",tags:["glute"],sets:3,reps:"12-15",cue:"Refuerzo de glúteo para cerrar el día de pierna.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo",altCue:"",altImg:"Barbell_Glute_Bridge"},
    {n:"Elevación de gemelos",tags:[],sets:3,reps:"15+20",cue:"15 reps muy lentas + 20 rápidas de bombeo. Rango completo.",img:"Calf_Press_On_The_Leg_Press_Machine",alt:"Gemelo de pie",altCue:"",altImg:"Standing_Calf_Raises"},
+   {n:"Rueda abdominal o crunch en polea",tags:["core"],sets:3,reps:"12-15",cue:"Sin arquear la lumbar. Controlá la bajada.",img:"Ab_Roller",alt:"Crunch en polea",altCue:"",altImg:"Cable_Crunch"},
+   {n:"Bicicleta en el aire (air bike)",tags:["core"],sets:3,reps:"40s",cue:"Codo a rodilla contraria, extendé bien la pierna. Anotá los segundos en 'reps'.",img:"Air_Bike",alt:"Plancha",altCue:"",altImg:"Plank"},
    {n:"Caminata inclinada (LISS)",cardio:true,mins:"15-20",cue:"Cierra sin fatigar las piernas."}
  ]},
  {name:"Superior — jalón",focus:"V-taper",ex:[
+   {n:"Calentamiento + face pull banda",cardio:true,warm:true,mins:"5",cue:"5 min de cardio ligero + face pull con banda 2×20 para activar espalda alta y hombro posterior."},
    {n:"Jalón al pecho, agarre ancho",tags:["fund"],sets:4,reps:"10-12",cue:"Clave para la V. Codos hacia abajo, pecho arriba, sin balanceo. 2 series de calentamiento antes.",img:"Full_Range-Of-Motion_Lat_Pulldown",alt:"Dominadas asistidas",altCue:"",altImg:"Band_Assisted_Pull-Up"},
    {n:"Pullover en polea (brazo recto)",tags:[],sets:3,reps:"12-15",cue:"Aísla el dorsal (ancho de espalda). Brazos casi rectos, arco de arriba al muslo.",img:"Straight-Arm_Pulldown",alt:"Pullover con mancuerna",altCue:"",altImg:"Straight-Arm_Dumbbell_Pullover"},
    {n:"Jalón cerrado supino",tags:[],sets:3,reps:"12",cue:"Palmas hacia vos, codos pegados al tronco, halá al pecho. Pega más a la parte baja del dorsal.",img:"Close-Grip_Front_Lat_Pulldown",alt:"Remo sentado en polea",altCue:"",altImg:"Seated_Cable_Rows"},
@@ -239,6 +249,7 @@ var PLAN=[
    {n:"HIIT bici o stairmaster",cardio:true,opt:true,mins:"10",cue:"Opcional. 30s fuerte / 60s suave."}
  ]},
  {name:"Glúteo — bombeo",focus:"Glúteo",glute:true,ex:[
+   {n:"Calentamiento + activación de glúteo",cardio:true,warm:true,mins:"5-8",cue:"5 min de cardio + puente y abducción con banda 2×20. Hoy es bombeo: prepara bien el glúteo."},
    {n:"Hip thrust",tags:["fund","glute"],sets:4,reps:"10-15",cue:"Más reps y bombeo. Pausá arriba, control total.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"",altImg:"Barbell_Glute_Bridge"},
    {n:"Abducción de cadera (piernas arriba)",tags:["glute"],sets:4,reps:"15-20",cue:"Inclinate al frente, buscá el ardor en el glúteo medio. Última serie al fallo.",img:null,alt:"Abducción con banda",altCue:"",altImg:null},
    {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"Estirá bien atrás y arriba. 12-15 por pierna.",img:"One-Legged_Cable_Kickback",alt:"Patada en máquina",altCue:"",altImg:"Glute_Kickback"},
@@ -305,7 +316,8 @@ function render(){
     var badges="";(ex.tags||[]).forEach(function(t){if(t==="fund")badges+='<span class="b fund">Fundamental</span>';if(t==="glute")badges+='<span class="b glute">Glúteo</span>';if(t==="core")badges+='<span class="b core">Core</span>';});
     if(ex.opt)badges+='<span class="b opt">Opcional</span>';
     if(ex.custom)badges+='<span class="b mine">Mío</span>';
-    if(ex.cardio)badges+='<span class="b card">Cardio</span>';
+    if(ex.warm)badges+='<span class="b warm">Calentamiento</span>';
+    if(ex.cardio&&!ex.warm)badges+='<span class="b card">Cardio</span>';
     badges+='<span class="b tgt">'+(ex.cardio?esc(ex.mins)+' min':(ex.sets||3)+' × '+esc(ex.reps))+'</span>';
 
     h+='<div class="ex'+(done?' done':'')+(st.open?' open':'')+'" data-exid="'+ex.id+'">';
@@ -416,8 +428,13 @@ document.getElementById("sessReset").addEventListener("click",function(){sAcc=0;
 var rInt=null,rEnd=0,restEl=document.getElementById("rest"),restT=document.getElementById("restT");
 function startRest(sec){if(rInt)clearInterval(rInt);rEnd=Date.now()+sec*1000;restEl.classList.remove("warn");restEl.classList.add("up");rTick();rInt=setInterval(rTick,250);}
 function rTick(){var left=Math.max(0,Math.round((rEnd-Date.now())/1000));restT.textContent=fmt(left);if(left<=5&&left>0)restEl.classList.add("warn");if(left<=0){clearInterval(rInt);rInt=null;restT.textContent="¡Ya!";buzz();restEl.classList.add("warn");}}
-function buzz(){try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}try{var C=window.AudioContext||window.webkitAudioContext;if(C){var a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.stop(a.currentTime+.5);}}catch(e){}}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}try{var C=window.AudioContext||window.webkitAudioContext;if(C){var a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.stop(a.currentTime+.5);}}catch(e){}try{if(window.__notifOK&&"Notification" in window)new Notification("¡Descanso terminado! 💪",{body:"A darle a la siguiente serie."});}catch(e){}}
 document.getElementById("restFab").addEventListener("click",function(){startRest(90);});
+window.__notifOK=false;
+(function(){var nb=document.getElementById("notifBtn");if(!nb)return;nb.addEventListener("click",function(){
+  try{var C=window.AudioContext||window.webkitAudioContext;if(C){var a=new C();if(a.state==="suspended")a.resume();}}catch(e){}
+  try{if("Notification" in window){Notification.requestPermission().then(function(p){window.__notifOK=(p==="granted");nb.textContent=window.__notifOK?"🔔":"🔊";nb.style.background=window.__notifOK?"var(--green)":"";});}else{nb.textContent="🔊";}}catch(e){nb.textContent="🔊";}
+});})();
 document.getElementById("restClose").addEventListener("click",function(){restEl.classList.remove("up");if(rInt){clearInterval(rInt);rInt=null;}});
 document.getElementById("restStop").addEventListener("click",function(){if(rInt){clearInterval(rInt);rInt=null;}restT.textContent="Parado";restEl.classList.remove("warn");});
 Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-s]"),function(b){b.addEventListener("click",function(){startRest(+b.getAttribute("data-s"));});});
