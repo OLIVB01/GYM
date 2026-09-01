@@ -418,15 +418,15 @@ function renderTabs(){
 }
 var NUTRI_TARGET={kcal:2200,prot:140};
 var NUTRI_MEALS=[
-  {id:"desayuno",t:"Desayuno post-entreno",d:"Gallo pinto + 3 huevos + ½ aguacate + tortilla",p:40},
-  {id:"media",t:"Media mañana",d:"Batido de proteína o yogurt griego + fruta",p:30},
-  {id:"almuerzo",t:"Almuerzo (casado)",d:"Pollo/pescado 150–200 g + arroz + frijoles + ensalada + maduro",p:45},
-  {id:"merienda",t:"Merienda",d:"Atún, huevos duros o requesón + fruta",p:25},
-  {id:"cena",t:"Cena ligera",d:"Carne magra/pollo/pescado 150 g + verduras + poco arroz",p:35}
+  {id:"desayuno",t:"Desayuno post-entreno",d:"Gallo pinto + 3 huevos + ½ aguacate + tortilla",kcal:550,p:40,c:45,s:3,f:28},
+  {id:"media",t:"Media mañana",d:"Batido de proteína o yogurt griego + fruta",kcal:250,p:30,c:25,s:15,f:4},
+  {id:"almuerzo",t:"Almuerzo (casado)",d:"Pollo/pescado 150–200 g + arroz + frijoles + ensalada + maduro",kcal:650,p:45,c:75,s:8,f:15},
+  {id:"merienda",t:"Merienda",d:"Atún, huevos duros o requesón + fruta",kcal:250,p:25,c:18,s:12,f:8},
+  {id:"cena",t:"Cena ligera",d:"Carne magra/pollo/pescado 150 g + verduras + poco arroz",kcal:450,p:35,c:30,s:5,f:18}
 ];
 function nutriState(){if(!DB.nutri)DB.nutri={};var k=dateKey();if(!DB.nutri[k])DB.nutri[k]={};return DB.nutri[k];}
 function foodlogState(){if(!DB.foodlog)DB.foodlog={};var k=dateKey();if(!DB.foodlog[k])DB.foodlog[k]=[];return DB.foodlog[k];}
-function foodTotals(){var log=foodlogState(),K=0,P=0,C=0,F=0,S=0;log.forEach(function(it){K+=(+it.kcal||0);P+=(+it.p||0);C+=(+it.c||0);F+=(+it.f||0);S+=(+it.s||0);});return {K:K,P:P,C:C,F:F,S:S,kLeft:NUTRI_TARGET.kcal-K,pLeft:NUTRI_TARGET.prot-P};}
+function foodTotals(){var log=foodlogState(),K=0,P=0,C=0,F=0,S=0;log.forEach(function(it){K+=(+it.kcal||0);P+=(+it.p||0);C+=(+it.c||0);F+=(+it.f||0);S+=(+it.s||0);});var ns=nutriState();NUTRI_MEALS.forEach(function(m){if(ns[m.id]){K+=(+m.kcal||0);P+=(+m.p||0);C+=(+m.c||0);F+=(+m.f||0);S+=(+m.s||0);}});return {K:K,P:P,C:C,F:F,S:S,kLeft:NUTRI_TARGET.kcal-K,pLeft:NUTRI_TARGET.prot-P};}
 var MACROS=[
   {key:"kcal",label:"Calorías",unit:"kcal",goal:2200,type:"limit"},
   {key:"p",label:"Proteína",unit:"g",goal:140,type:"floor"},
@@ -525,10 +525,11 @@ function renderNutri(app){
   h+='<div class="nsub">Registro de hoy</div>';
   if(!log.length)h+='<div class="fempty">Todavía no registraste nada. Usá 📷 Código para productos, 🔎 Buscar por nombre, o ✏️ Manual.</div>';
   log.forEach(function(it){h+='<div class="fitem"><div class="finfo"><div class="fname">'+esc(it.name)+'</div><div class="fmac">'+Math.round(it.kcal)+' kcal · '+Math.round(it.p)+' g prot'+(it.c?' · '+Math.round(it.c)+' g carb':'')+(it.s?' · '+Math.round(it.s)+' g az':'')+(it.f?' · '+Math.round(it.f)+' g gr':'')+'</div></div><button class="fdel" data-role="fooddel" data-fid="'+it.id+'">🗑</button></div>';});
-  h+='<div class="nrules"><h3>Plan sugerido</h3>';
-  NUTRI_MEALS.forEach(function(m){h+='<div class="nrule"><b>'+esc(m.t)+' — '+m.p+' g prot:</b> '+esc(m.d)+'</div>';});
-  h+='<div class="nrule" style="margin-top:8px"><b>Reglas:</b> proteína en cada comida, verduras a voluntad, 2,5–3 L de agua, 80/20. Ajustá porciones por resultados.</div>'
-    +'<div class="ndis">Los "rápidos" y los datos de Open Food Facts son estimados — revisá la etiqueta. Guía general, no consejo de un nutricionista.</div></div>';
+  var ns=nutriState();
+  h+='<div class="nsub">Mi plan · marcá lo que comiste</div>';
+  NUTRI_MEALS.forEach(function(m){var on=!!ns[m.id];h+='<div class="meal'+(on?' on':'')+'"><button class="mchk'+(on?' on':'')+'" data-role="meal" data-meal="'+m.id+'">✓</button><div class="minfo"><div class="mt">'+esc(m.t)+' <span class="mp">'+m.kcal+' kcal · '+m.p+' g prot</span></div><div class="md">'+esc(m.d)+'</div></div></div>';});
+  h+='<div class="nrules"><div class="nrule"><b>Reglas:</b> proteína en cada comida, verduras a voluntad, 2,5–3 L de agua, 80/20. Ajustá porciones por resultados.</div>'
+    +'<div class="ndis">Al marcar una comida del plan, sus nutrientes (estimados) suman a las barras de arriba. Los datos de Open Food Facts también son estimados — revisá la etiqueta. Guía general, no consejo de un nutricionista.</div></div>';
   app.innerHTML=h;
   document.getElementById("progFill").style.width=ppct+"%";
   document.getElementById("progLbl").textContent=Math.round(t.P)+"/"+NUTRI_TARGET.prot+"g";
