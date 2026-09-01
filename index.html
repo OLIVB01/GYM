@@ -181,6 +181,36 @@
   .fmac{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);margin-top:2px}
   .fdel{flex:0 0 auto;background:none;border:none;font-size:18px;cursor:pointer;opacity:.6}
   .fdel:active{opacity:1}
+  .advtitle{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:18px;margin-bottom:10px}
+  .advchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .qchip2{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px;color:var(--ink);cursor:pointer}
+  .qchip2:active{background:var(--green-soft)}
+  .advout{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .advhead{color:var(--ink);margin-bottom:7px}
+  .advbody{color:var(--muted)}
+  .nalert{background:var(--red-soft);border:1px solid #E3B9B9;color:var(--red);border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:600;margin-bottom:12px;line-height:1.45}
+  .macro{padding:11px 0;border-bottom:1px solid var(--line)}
+  .macro:last-child{border-bottom:none}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .mlab{font-weight:700;font-size:14px}
+  .mval{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink)}
+  .mbar{height:8px;background:#EEF1F5;border-radius:999px;overflow:hidden;margin:7px 0 5px}
+  .mbar i{display:block;height:100%;border-radius:999px;transition:width .3s;background:var(--green)}
+  .mst{font-size:12px;color:var(--muted)}
+  .macro.low .mbar i{background:#C9CDD3}
+  .macro.warn .mbar i{background:var(--amber)}
+  .macro.warn .mst{color:var(--amber)}
+  .macro.over .mbar i{background:var(--red)}
+  .macro.over .mst{color:var(--red)}
+  .macro.over .mval{color:var(--red)}
+  .quicks{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+  .qchip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .qchip:active{background:var(--green-soft)}
+  .qchip b{font-family:var(--display);font-weight:700;color:var(--green);font-size:13px}
+  .qchip.user{border-color:var(--green);border-style:dashed}
+  .qx{color:var(--muted);font-size:12px;margin-left:2px;padding:0 2px}
+  .qsave{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:10px 0}
+  .qsave input{width:18px;height:18px}
 
   .rest-screen{text-align:center;padding:40px 20px;color:var(--muted)}
   .rest-screen h2{font-family:var(--display);font-size:34px;color:var(--ink);text-transform:uppercase;margin-bottom:8px}
@@ -353,7 +383,7 @@ var KEY="gymtrack_v3",canStore=true;
 function loadDB(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):{};}catch(e){canStore=false;return{};}}
 function saveDB(){if(canStore){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){canStore=false;}}if(window.__cloudSave)window.__cloudSave();}
 var DB=loadDB();
-DB.drafts=DB.drafts||{};DB.history=DB.history||{};DB.custom=DB.custom||{};DB.nutri=DB.nutri||{};DB.foodlog=DB.foodlog||{};
+DB.drafts=DB.drafts||{};DB.history=DB.history||{};DB.custom=DB.custom||{};DB.nutri=DB.nutri||{};DB.foodlog=DB.foodlog||{};DB.quick=DB.quick||[];
 
 function dateKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function draftKey(day){return dateKey()+"_d"+day;}
@@ -366,7 +396,10 @@ function dayList(day){var c=customOf(day);return baseList(day).filter(function(e
 function initSets(ex){var s=[],n=ex.sets||3;for(var i=0;i<n;i++)s.push({r:"",w:"",done:false});return s;}
 function getDraft(day){
   var k=draftKey(day);if(!DB.drafts[k])DB.drafts[k]={};var d=DB.drafts[k];
-  dayList(day).forEach(function(ex){if(!d[ex.id])d[ex.id]=ex.cardio?{min:"",done:false,open:false}:{sets:initSets(ex),open:false};});
+  dayList(day).forEach(function(ex){var e=d[ex.id];
+    if(ex.cardio){ if(!e||!("min" in e))d[ex.id]={min:(e&&e.min)||"",done:!!(e&&e.done),open:!!(e&&e.open)}; }
+    else{ if(!e||!e.sets||!e.sets.length)d[ex.id]={sets:(e&&e.sets&&e.sets.length)?e.sets:initSets(ex),open:!!(e&&e.open)}; }
+  });
   return d;
 }
 
@@ -393,8 +426,49 @@ var NUTRI_MEALS=[
 ];
 function nutriState(){if(!DB.nutri)DB.nutri={};var k=dateKey();if(!DB.nutri[k])DB.nutri[k]={};return DB.nutri[k];}
 function foodlogState(){if(!DB.foodlog)DB.foodlog={};var k=dateKey();if(!DB.foodlog[k])DB.foodlog[k]=[];return DB.foodlog[k];}
-function offItem(p){var n=p.nutriments||{};var nm=((p.brands?p.brands.split(",")[0]+" ":"")+(p.product_name||p.generic_name||"Producto")).trim();return {name:nm,per100:{kcal:+n["energy-kcal_100g"]||0,p:+n.proteins_100g||0,c:+n.carbohydrates_100g||0,f:+n.fat_100g||0}};}
-function addFoodPer100(name,per100,grams){var g=grams||100;foodlogState().push({id:"f"+Date.now()+Math.floor(Math.random()*999),name:name+" ("+g+" g)",kcal:per100.kcal*g/100,p:per100.p*g/100,c:per100.c*g/100,f:per100.f*g/100});saveDB();renderNutri(document.getElementById("app"));}
+function foodTotals(){var log=foodlogState(),K=0,P=0,C=0,F=0,S=0;log.forEach(function(it){K+=(+it.kcal||0);P+=(+it.p||0);C+=(+it.c||0);F+=(+it.f||0);S+=(+it.s||0);});return {K:K,P:P,C:C,F:F,S:S,kLeft:NUTRI_TARGET.kcal-K,pLeft:NUTRI_TARGET.prot-P};}
+var MACROS=[
+  {key:"kcal",label:"Calorías",unit:"kcal",goal:2200,type:"limit"},
+  {key:"p",label:"Proteína",unit:"g",goal:140,type:"floor"},
+  {key:"c",label:"Carbohidratos",unit:"g",goal:250,type:"limit"},
+  {key:"sugar",label:"Azúcar",unit:"g",goal:50,type:"limit"},
+  {key:"f",label:"Grasas",unit:"g",goal:65,type:"limit"}
+];
+function macroStatus(m,v){
+  var pct=v/m.goal;
+  if(m.type==="floor"){ if(v>=m.goal)return {cls:"ok",txt:"✓ Meta cumplida"}; return {cls:"low",txt:"Faltan "+Math.round(m.goal-v)+" "+m.unit}; }
+  if(pct>=1)return {cls:"over",txt:"⚠️ Te pasaste ("+Math.round(v-m.goal)+" "+m.unit+" de más)"};
+  if(pct>=0.85)return {cls:"warn",txt:"Cerca del límite ("+Math.round(m.goal-v)+" "+m.unit+" libres)"};
+  return {cls:"ok",txt:Math.round(m.goal-v)+" "+m.unit+" libres"};
+}
+function mealLabel(m){var o={cena:"cena",merienda:"merienda",almuerzo:"almuerzo",desayuno:"desayuno"};return o[m]||"comida";}
+function adviceMeal(meal,t,kL,pL){
+  var L=mealLabel(meal);
+  if(kL<=0)return "Ya pasaste tu meta de calorías del día. Para la "+L+", si tenés hambre real, algo mínimo y proteico: claras de huevo, atún en agua o un yogurt griego 0 %. Mañana arrancás fresco.";
+  if(kL<=180&&pL>10)return "Para la "+L+" te queda poco margen de calorías pero falta proteína. Tirá a proteína magra casi sin acompañamiento: claras, atún en agua, pechuga a la plancha o un scoop de proteína en agua. Máxima proteína, mínimas calorías.";
+  if(pL<=8&&kL>150)return "Ya casi cumpliste tu proteína del día. Para la "+L+", algo ligero: muchas verduras + una porción moderada de proteína. No hace falta forzar — cuidá no pasarte de calorías.";
+  if(meal==="merienda")return "Merienda proteica de ~150–250 kcal: yogurt griego + fruta, un scoop de proteína, requesón, o 2–3 huevos duros. Te suma ~20–25 g de proteína (te faltan ~"+Math.round(pL)+" g).";
+  return "Buen momento para una "+L+" sólida con proteína: 150–200 g de pollo, pescado o carne magra a la plancha + bastante verdura"+(kL>500?" + una porción moderada de arroz, camote o papa":" + poca guarnición")+". Apuntá a ~"+Math.min(50,Math.max(25,Math.round(pL)))+" g de proteína. Te quedan ~"+Math.round(kL)+" kcal.";
+}
+function adviceProgreso(t,kL,pL){
+  var s="";
+  if(pL>25)s="Vas corto de proteína — priorizá proteína en lo que falta del día. ";
+  else if(pL>0)s="Te falta poca proteína, vas bien. ";
+  else s="Proteína cumplida, excelente. ";
+  if(kL<0)s+="Ya te pasaste ~"+(-Math.round(kL))+" kcal: bajá el ritmo el resto del día.";
+  else if(kL<300)s+="Te queda poco margen (~"+Math.round(kL)+" kcal): que lo que comas sea sobre todo proteína y verduras.";
+  else s+="Tenés ~"+Math.round(kL)+" kcal de margen: repartilas sin atracón.";
+  return s;
+}
+function foodAdvice(topic){
+  var t=foodTotals(),kL=t.kLeft,pL=t.pLeft,hr=new Date().getHours();
+  if(!topic||topic==="auto")topic=(hr>=17||hr<4)?"cena":(hr>=15?"merienda":(hr>=11?"almuerzo":"desayuno"));
+  var head="Hoy llevás <b>"+Math.round(t.K)+" kcal</b> y <b>"+Math.round(t.P)+" g proteína</b>. "+(kL>0?"Te quedan ~"+Math.round(kL)+" kcal":"Te pasaste ~"+(-Math.round(kL))+" kcal")+" y "+(pL>0?"faltan ~"+Math.round(pL)+" g de proteína.":"la proteína ya está cumplida. 💪");
+  var body=(topic==="progreso"||topic==="over")?adviceProgreso(t,kL,pL):adviceMeal(topic,t,kL,pL);
+  return '<div class="advhead">'+head+'</div><div class="advbody">'+body+'</div>';
+}
+function offItem(p){var n=p.nutriments||{};var nm=((p.brands?p.brands.split(",")[0]+" ":"")+(p.product_name||p.generic_name||"Producto")).trim();return {name:nm,per100:{kcal:+n["energy-kcal_100g"]||0,p:+n.proteins_100g||0,c:+n.carbohydrates_100g||0,f:+n.fat_100g||0,s:+n.sugars_100g||0}};}
+function addFoodPer100(name,per100,grams){var g=grams||100;foodlogState().push({id:"f"+Date.now()+Math.floor(Math.random()*999),name:name+" ("+g+" g)",kcal:per100.kcal*g/100,p:per100.p*g/100,c:per100.c*g/100,f:per100.f*g/100,s:(per100.s||0)*g/100});saveDB();renderNutri(document.getElementById("app"));}
 function offByBarcode(code,msgEl){
   if(msgEl)msgEl.textContent="Buscando producto…";
   fetch("https://world.openfoodfacts.org/api/v0/product/"+encodeURIComponent(code)+".json").then(function(r){return r.json();}).then(function(j){
@@ -425,14 +499,20 @@ function readBarcodePhoto(file,msgEl){
   }).catch(function(){if(msgEl)msgEl.textContent="No pude leer la foto. Escribí el número del código o buscá por nombre.";});
 }
 function renderNutri(app){
-  var log=foodlogState(),K=0,P=0,C=0,F=0;
-  log.forEach(function(it){K+=(+it.kcal||0);P+=(+it.p||0);C+=(+it.c||0);F+=(+it.f||0);});
-  var ppct=Math.min(100,Math.round(P/NUTRI_TARGET.prot*100)),kpct=Math.min(100,Math.round(K/NUTRI_TARGET.kcal*100));
-  var st=nutriState();
+  var log=foodlogState();
+  var t=foodTotals(),tv={kcal:t.K,p:t.P,c:t.C,f:t.F,sugar:t.S};
+  var ppct=Math.min(100,Math.round(t.P/NUTRI_TARGET.prot*100));
   var h='<div class="dayhead"><div class="k">Recomposición · déficit suave</div><h2>Nutrición</h2></div>';
-  h+='<div class="ncard"><div class="nbig">'+Math.round(K)+'<span> / '+NUTRI_TARGET.kcal+' kcal</span></div><div class="nbar"><i style="width:'+kpct+'%"></i></div>'
-    +'<div class="nbig" style="color:var(--green);margin-top:14px">'+Math.round(P)+'<span> / '+NUTRI_TARGET.prot+' g proteína</span></div><div class="nbar"><i style="width:'+ppct+'%"></i></div>'
-    +'<div class="nchips"><span class="nchip"><b>'+Math.round(C)+' g</b> carbos</span><span class="nchip"><b>'+Math.round(F)+' g</b> grasas</span></div></div>';
+  var warn=[];MACROS.forEach(function(m){if(m.type!=="floor"&&tv[m.key]>m.goal)warn.push(m.label+" "+Math.round(tv[m.key])+"/"+m.goal+" "+m.unit);});
+  if(warn.length)h+='<div class="nalert">⚠️ Te pasaste: '+warn.join(" · ")+'</div>';
+  h+='<div class="ncard">';
+  MACROS.forEach(function(m){var v=tv[m.key],pct=Math.min(100,Math.round(v/m.goal*100)),s=macroStatus(m,v);
+    h+='<div class="macro '+s.cls+'"><div class="mrow"><span class="mlab">'+m.label+'</span><span class="mval">'+Math.round(v)+' / '+m.goal+' '+m.unit+'</span></div><div class="mbar"><i style="width:'+pct+'%"></i></div><div class="mst">'+s.txt+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="ncard"><h3 class="advtitle">🤔 Consultar</h3><div class="frow"><input type="text" id="advQ" placeholder="Ej: ¿qué ceno? ¿qué meriendo?"><button class="go2" data-role="advask">Preguntar</button></div>'
+    +'<div class="advchips"><button class="qchip2" data-role="adv" data-t="cena">¿Qué ceno?</button><button class="qchip2" data-role="adv" data-t="merienda">¿Qué meriendo?</button><button class="qchip2" data-role="adv" data-t="progreso">¿Voy bien?</button></div>'
+    +'<div class="advout" id="advOut">Tocá una pregunta o escribí la tuya. Te respondo según lo que llevás hoy.</div></div>';
   h+='<div class="ncard"><div class="foodtabs"><button class="ftab active" data-role="ftab" data-ft="scan">📷 Código</button><button class="ftab" data-role="ftab" data-ft="search">🔎 Buscar</button><button class="ftab" data-role="ftab" data-ft="manual">✏️ Manual</button></div>'
     +'<div class="fpane" data-pane="scan"><p class="fhint">Tomá una foto del <b>código de barras</b> del producto y leo su tabla nutricional.</p>'
       +'<input type="file" accept="image/*" capture="environment" id="barcodePhoto" style="display:none"><button class="go" data-role="scanphoto">📷 Tomar foto del código</button>'
@@ -440,18 +520,18 @@ function renderNutri(app){
       +'<div class="fmsg" id="scanMsg"></div></div>'
     +'<div class="fpane" data-pane="search" style="display:none"><div class="frow"><input type="text" id="foodQ" placeholder="Ej: Coca Cola, yogurt griego, atún"><button class="go2" data-role="foodsearch">Buscar</button></div><div class="fresults" id="foodResults"></div></div>'
     +'<div class="fpane" data-pane="manual" style="display:none"><div class="frow"><input type="text" id="mName" placeholder="Nombre del alimento"></div>'
-      +'<div class="frow4"><input type="number" id="mK" inputmode="numeric" placeholder="kcal"><input type="number" id="mP" inputmode="decimal" placeholder="prot"><input type="number" id="mC" inputmode="decimal" placeholder="carb"><input type="number" id="mF" inputmode="decimal" placeholder="gr"></div>'
+      +'<div class="frow4"><input type="number" id="mK" inputmode="numeric" placeholder="kcal"><input type="number" id="mP" inputmode="decimal" placeholder="prot"><input type="number" id="mC" inputmode="decimal" placeholder="carb"><input type="number" id="mS" inputmode="decimal" placeholder="azúcar"><input type="number" id="mF" inputmode="decimal" placeholder="gr"></div>'
       +'<button class="go" data-role="foodmanual">Agregar al registro</button></div></div>';
   h+='<div class="nsub">Registro de hoy</div>';
   if(!log.length)h+='<div class="fempty">Todavía no registraste nada. Usá 📷 Código para productos, 🔎 Buscar por nombre, o ✏️ Manual.</div>';
-  log.forEach(function(it){h+='<div class="fitem"><div class="finfo"><div class="fname">'+esc(it.name)+'</div><div class="fmac">'+Math.round(it.kcal)+' kcal · '+Math.round(it.p)+' g prot'+(it.c?' · '+Math.round(it.c)+' g carb':'')+(it.f?' · '+Math.round(it.f)+' g gr':'')+'</div></div><button class="fdel" data-role="fooddel" data-fid="'+it.id+'">🗑</button></div>';});
-  h+='<div class="nrules"><h3>Plan sugerido (guía)</h3>';
-  NUTRI_MEALS.forEach(function(m){var on=!!st[m.id];h+='<div class="meal'+(on?' on':'')+'"><button class="mchk'+(on?' on':'')+'" data-role="meal" data-meal="'+m.id+'">✓</button><div class="minfo"><div class="mt">'+esc(m.t)+' <span class="mp">'+m.p+' g</span></div><div class="md">'+esc(m.d)+'</div></div></div>';});
-  h+='<div class="nrule" style="margin-top:12px"><b>Proteína en cada comida</b>, verduras a voluntad, 2,5–3 L de agua, 80/20. Ajustá porciones por resultados.</div>'
-    +'<div class="ndis">Los datos de productos vienen de Open Food Facts (base comunitaria): pueden variar, revisá la etiqueta. Guía general, no consejo de un nutricionista.</div></div>';
+  log.forEach(function(it){h+='<div class="fitem"><div class="finfo"><div class="fname">'+esc(it.name)+'</div><div class="fmac">'+Math.round(it.kcal)+' kcal · '+Math.round(it.p)+' g prot'+(it.c?' · '+Math.round(it.c)+' g carb':'')+(it.s?' · '+Math.round(it.s)+' g az':'')+(it.f?' · '+Math.round(it.f)+' g gr':'')+'</div></div><button class="fdel" data-role="fooddel" data-fid="'+it.id+'">🗑</button></div>';});
+  h+='<div class="nrules"><h3>Plan sugerido</h3>';
+  NUTRI_MEALS.forEach(function(m){h+='<div class="nrule"><b>'+esc(m.t)+' — '+m.p+' g prot:</b> '+esc(m.d)+'</div>';});
+  h+='<div class="nrule" style="margin-top:8px"><b>Reglas:</b> proteína en cada comida, verduras a voluntad, 2,5–3 L de agua, 80/20. Ajustá porciones por resultados.</div>'
+    +'<div class="ndis">Los "rápidos" y los datos de Open Food Facts son estimados — revisá la etiqueta. Guía general, no consejo de un nutricionista.</div></div>';
   app.innerHTML=h;
   document.getElementById("progFill").style.width=ppct+"%";
-  document.getElementById("progLbl").textContent=Math.round(P)+"/"+NUTRI_TARGET.prot+"g";
+  document.getElementById("progLbl").textContent=Math.round(t.P)+"/"+NUTRI_TARGET.prot+"g";
 }
 function render(){
   renderTabs();var app=document.getElementById("app");
@@ -532,8 +612,10 @@ document.getElementById("app").addEventListener("click",function(e){
   if(role==="barcodenum"){var bn=(document.getElementById("barcodeNum").value||"").trim();if(bn)offByBarcode(bn,document.getElementById("scanMsg"));return;}
   if(role==="foodsearch"){var q=(document.getElementById("foodQ").value||"").trim();if(q)offSearch(q,document.getElementById("foodResults"));return;}
   if(role==="foodadd"){var key=el.getAttribute("data-key");var it=(window.__foodCache||{})[key];if(it){var g=parseFloat(prompt("¿Cuántos gramos de "+it.name+"?","100"));if(g&&g>0)addFoodPer100(it.name,it.per100,g);}return;}
-  if(role==="foodmanual"){var nm=(document.getElementById("mName").value||"").trim();if(!nm){alert("Ponele un nombre.");return;}foodlogState().push({id:"f"+Date.now()+Math.floor(Math.random()*999),name:nm,kcal:+document.getElementById("mK").value||0,p:+document.getElementById("mP").value||0,c:+document.getElementById("mC").value||0,f:+document.getElementById("mF").value||0});saveDB();renderNutri(document.getElementById("app"));return;}
+  if(role==="foodmanual"){var nm=(document.getElementById("mName").value||"").trim();if(!nm){alert("Ponele un nombre.");return;}foodlogState().push({id:"f"+Date.now()+Math.floor(Math.random()*999),name:nm,kcal:+document.getElementById("mK").value||0,p:+document.getElementById("mP").value||0,c:+document.getElementById("mC").value||0,f:+document.getElementById("mF").value||0,s:+document.getElementById("mS").value||0});saveDB();renderNutri(document.getElementById("app"));return;}
   if(role==="fooddel"){var fid=el.getAttribute("data-fid");var arr=foodlogState();for(var i2=0;i2<arr.length;i2++){if(arr[i2].id===fid){arr.splice(i2,1);break;}}saveDB();renderNutri(document.getElementById("app"));return;}
+  if(role==="adv"){document.getElementById("advOut").innerHTML=foodAdvice(el.getAttribute("data-t"));return;}
+  if(role==="advask"){var qq=(document.getElementById("advQ").value||"").toLowerCase();var tp="progreso";if(/cen/.test(qq))tp="cena";else if(/merien/.test(qq))tp="merienda";else if(/almuer|almorz/.test(qq))tp="almuerzo";else if(/desayun/.test(qq))tp="desayuno";else if(/pas|sobr|exced/.test(qq))tp="over";document.getElementById("advOut").innerHTML=foodAdvice(tp);return;}
 });
 document.getElementById("app").addEventListener("input",function(e){
   var el=e.target,role=el.dataset.role;if(!role)return;var id=el.dataset.ex;
@@ -636,10 +718,10 @@ try{
   provider=new GoogleAuthProvider();
 }catch(e){ setStatus("Firebase no disponible",false); }
 
-function slice(){ const D=window.DB||{}; return {drafts:D.drafts||{},history:D.history||{},custom:D.custom||{},nutri:D.nutri||{},foodlog:D.foodlog||{}}; }
+function slice(){ const D=window.DB||{}; return {drafts:D.drafts||{},history:D.history||{},custom:D.custom||{},nutri:D.nutri||{},foodlog:D.foodlog||{},quick:D.quick||[]}; }
 function applyLocal(nd){
   if(!window.DB)return;
-  window.DB.drafts=nd.drafts||{}; window.DB.history=nd.history||{}; window.DB.custom=nd.custom||{}; window.DB.nutri=nd.nutri||{}; window.DB.foodlog=nd.foodlog||{};
+  window.DB.drafts=nd.drafts||{}; window.DB.history=nd.history||{}; window.DB.custom=nd.custom||{}; window.DB.nutri=nd.nutri||{}; window.DB.foodlog=nd.foodlog||{}; window.DB.quick=nd.quick||[];
   try{localStorage.setItem(KEY,JSON.stringify(window.DB));}catch(e){}
   const ae=document.activeElement;
   if(window.render && !(ae&&(ae.tagName==="INPUT"||ae.tagName==="SELECT"))) window.render();
@@ -688,14 +770,14 @@ if(auth){
       let cloud=null;
       try{ const snap=await getDoc(ref); if(snap.exists())cloud=snap.data().db||null; }catch(e){ console.warn(e); }
       const local=slice();
-      const merged = cloud ? {drafts:mergeObj(local.drafts,cloud.drafts),history:mergeObj(local.history,cloud.history),custom:mergeObj(local.custom,cloud.custom),nutri:mergeObj(local.nutri,cloud.nutri),foodlog:mergeObj(local.foodlog,cloud.foodlog)} : local;
+      const merged = cloud ? {drafts:mergeObj(local.drafts,cloud.drafts),history:mergeObj(local.history,cloud.history),custom:mergeObj(local.custom,cloud.custom),nutri:mergeObj(local.nutri,cloud.nutri),foodlog:mergeObj(local.foodlog,cloud.foodlog),quick:(cloud.quick&&cloud.quick.length?cloud.quick:local.quick)||[]} : local;
       lastJSON=JSON.stringify(merged);
       applyLocal(merged);
       try{ await setDoc(ref,{db:merged,updated:Date.now()}); }catch(e){ console.warn(e); }
       if(unsub)unsub();
       unsub=onSnapshot(ref,function(snap){
         if(!snap.exists())return; const data=snap.data().db; if(!data)return;
-        const j=JSON.stringify({drafts:data.drafts||{},history:data.history||{},custom:data.custom||{},nutri:data.nutri||{},foodlog:data.foodlog||{}});
+        const j=JSON.stringify({drafts:data.drafts||{},history:data.history||{},custom:data.custom||{},nutri:data.nutri||{},foodlog:data.foodlog||{},quick:data.quick||[]});
         if(j===lastJSON)return; lastJSON=j; applyLocal(data);
       });
     } else {
