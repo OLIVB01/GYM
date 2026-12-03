@@ -69,6 +69,7 @@
   .b.glute{background:var(--amber-soft);color:var(--amber)}
   .b.core{background:#EAEDF7;color:#3B4C8A}
   .b.opt{background:#EEF1EE;color:var(--muted)}
+  .b.est{background:#EFF3F7;color:#4A6B8A}
   .b.tgt{background:var(--green-soft);color:var(--green-d)}
   .b.card{background:var(--green);color:#fff}
   .b.mine{background:#F0E7F5;color:#7A4C8A}
@@ -356,78 +357,77 @@ var IMGBASE="https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises
 function yt(t){return "https://www.youtube.com/results?search_query="+encodeURIComponent(t+" técnica correcta");}
 
 var PLAN=[
- {name:"Glúteo e isquios",focus:"Glúteo",glute:true,ex:[
-   {n:"Calentamiento + activación de glúteo",cardio:true,warm:true,mins:"5-8",cue:"5 min de bici o caminadora + puente con banda 2×20 y abducción con banda 2×20. Despierta el glúteo para trabajar mejor y cuidar la lumbar."},
-   {n:"Hip thrust con barra",tags:["fund","glute"],sets:4,reps:"8-12",cue:"Empujá con el talón, pausá 1s arriba y apretá el glúteo. 2 series de calentamiento suaves antes de las pesadas.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"Desde el piso si el banco está ocupado.",altImg:"Barbell_Glute_Bridge"},
-   {n:"Peso muerto rumano (RDL)",tags:["fund"],sets:3,reps:"8-10",cue:"Cadera atrás, espalda recta, sentí el estiramiento del isquio. Subís apretando glúteo.",img:"Romanian_Deadlift",alt:"Good morning con barra",altCue:"Mismo patrón, más ligero.",altImg:"Good_Morning"},
-   {n:"Zancadas caminando c/ mancuernas",tags:["glute"],sets:3,reps:"10-12",cue:"Paso largo y torso al frente = más glúteo. 10-12 por pierna. BI-SERIE con la búlgara si querés ahorrar tiempo.",img:"Dumbbell_Lunges",alt:"Zancada hacia atrás",altCue:"Más estable.",altImg:"Dumbbell_Rear_Lunge"},
-   {n:"Sentadilla búlgara",tags:["glute"],sets:3,reps:"10-12",cue:"Pie atrás en banco, torso al frente para más glúteo. 10-12 por pierna.",img:"Split_Squat_with_Dumbbells",alt:"Zancada hacia atrás",altCue:"",altImg:"Dumbbell_Rear_Lunge"},
-   {n:"Abducción de cadera (piernas arriba)",tags:["glute"],sets:4,reps:"15-20",cue:"En la máquina, recliná el respaldo o inclinate al frente para pegarle al glúteo medio. Controlá la vuelta.",img:null,alt:"Abducción con banda de pie",altCue:"Banda arriba de las rodillas.",altImg:null},
-   {n:"Curl femoral tumbado",tags:[],sets:3,reps:"12-15",cue:"DROP-SET en la última: hacés 12, bajás el peso a la mitad y seguís al fallo. Apretá arriba, bajá lento.",img:"Lying_Leg_Curls",alt:"Curl femoral sentado",altCue:"",altImg:"Seated_Leg_Curl"},
-   {n:"Hiperextensión (glúteo/lumbar)",tags:["glute"],sets:3,reps:"12-15",cue:"Redondeá un poco arriba y apretá glúteo, no arquees la lumbar. Podés abrazar un disco al pecho.",img:"Hyperextensions_Back_Extensions",alt:"Hiperextensión inversa",altCue:"Levantás las piernas en vez del torso.",altImg:"Reverse_Hyperextension"},
-   {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"Finisher. Pierna atrás y arriba, sin arquear la espalda. 12-15 por pierna.",img:"Glute_Kickback",alt:"Patada en polea a una pierna",altCue:"",altImg:"One-Legged_Cable_Kickback"},
-   {n:"Elevación de piernas colgado",tags:["core"],sets:3,reps:"12-15",cue:"Abdomen bajo. Subí sin balanceo, bajá lento. Anotá reps o segundos.",img:"Hanging_Leg_Raise",alt:"Elevación de piernas tumbado",altCue:"",altImg:"Flat_Bench_Lying_Leg_Raise"},
-   {n:"Plancha",tags:["core"],sets:3,reps:"40s",cue:"Cuerpo recto, abdomen y glúteo apretados. Anotá los segundos en 'reps'. Sin oblicuos pesados: cuida la cintura.",img:"Plank",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
-   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"En ayunas es ideal. Exhalá todo el aire y meté la panza hacia adentro y arriba lo más posible; aguantá 15-20 seg respirando suave. Afina la cintura sin engrosarla. Anotá los segundos en 'reps'.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
-   {n:"Caminata inclinada (LISS)",cardio:true,mins:"15-20",cue:"Inclinación 8-12%, ritmo que te deje respirar. No te roba pierna."}
+ {name:"Glúteos + Isquios",focus:"Glúteo",glute:true,ex:[
+   {n:"Calentamiento + activación de glúteo (banda)",cardio:true,warm:true,mins:"5-8",cue:"5 min de bici o caminadora + puente con banda 2×20 y abducción con banda 2×20. Despierta el glúteo y cuida la lumbar."},
+   {n:"Peso muerto con barra",tags:["fund"],sets:4,reps:"10-12",cue:"Al fallo entre 10 y 12. Cadera atrás, espalda recta, subí apretando glúteo. 1 serie de aproximación antes.",img:"Barbell_Deadlift",alt:"Peso muerto rumano",altCue:"Más énfasis en isquio y glúteo.",altImg:"Romanian_Deadlift"},
+   {n:"Hip thrust con barra",tags:["fund","glute"],sets:4,reps:"10-12",cue:"EXTRA que sumé al plan de Santiago. Empujá con el talón, pausá 1s arriba apretando glúteo.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"",altImg:"Barbell_Glute_Bridge"},
+   {n:"Isquios acostado en máquina",tags:[],sets:4,reps:"8-10",cue:"Al fallo. Apretá abajo, bajá lento controlando.",img:"Lying_Leg_Curls",alt:"Curl femoral sentado",altCue:"",altImg:"Seated_Leg_Curl"},
+   {n:"Aductores en máquina",tags:[],sets:3,reps:"10",cue:"Al fallo. Cierra con control, no de golpe.",img:"Thigh_Adductor",alt:"Aductor con banda",altCue:"",altImg:null},
+   {n:"Abducción de cadera (glúteo medio)",tags:["glute"],sets:4,reps:"15-20",cue:"EXTRA de glúteo. Inclinate al frente en la máquina para pegarle al glúteo medio. Última al fallo.",img:null,alt:"Abducción con banda de pie",altCue:"",altImg:null},
+   {n:"Extensión de cuádriceps",tags:[],sets:3,reps:"10-12",cue:"Al fallo. Apretá arriba 1s, bajá lento.",img:"Leg_Extensions",alt:"Sentadilla sissy",altCue:"",altImg:"Weighted_Sissy_Squat"},
+   {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"EXTRA de glúteo. Pierna atrás y arriba sin arquear la espalda. 12-15 por pierna.",img:"Glute_Kickback",alt:"Patada a una pierna",altCue:"",altImg:"One-Legged_Cable_Kickback"},
+   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"Exhalá todo el aire y meté la panza adentro y arriba; aguantá 15-20 seg. Afina la cintura sin engrosarla.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
+   {n:"Elevación de piernas colgado",tags:["core"],sets:3,reps:"12-15",cue:"Abdomen bajo. Subí sin balanceo, bajá lento.",img:"Hanging_Leg_Raise",alt:"Elevación tumbado",altCue:"",altImg:"Flat_Bench_Lying_Leg_Raise"},
+   {n:"Cardio LISS",cardio:true,mins:"15-20",cue:"~120-130 ppm. Caminata inclinada, bici o elíptica. Después de pesas."}
  ]},
- {name:"Superior — empuje",focus:"V-taper",ex:[
-   {n:"Calentamiento + movilidad de hombro",cardio:true,warm:true,mins:"5",cue:"5 min de cardio ligero + círculos de hombro y una serie de aproximación del primer ejercicio."},
-   {n:"Press militar con mancuernas",tags:["fund"],sets:4,reps:"8-12",cue:"Codos algo al frente, subí sin arquear. Hombro grande = cintura chica.",img:"Dumbbell_Shoulder_Press",alt:"Press Arnold",altCue:"El clásico de Arnold: rotás al subir.",altImg:"Arnold_Dumbbell_Press"},
-   {n:"Elevaciones laterales",tags:[],sets:4,reps:"10+12",cue:"BI-SERIE: 10 con rango completo + 12 parciales de abajo al medio. Lo más importante para la V. Sin balanceo.",img:"Side_Lateral_Raise",alt:"Elevación lateral en polea",altCue:"",altImg:"Cable_Seated_Lateral_Raise"},
-   {n:"Press inclinado con mancuernas",tags:[],sets:3,reps:"10-12",cue:"Banco a 30°, bajá controlado, no rebotes.",img:"Incline_Dumbbell_Press",alt:"Press inclinado con barra",altCue:"",altImg:"Barbell_Incline_Bench_Press_-_Medium_Grip"},
-   {n:"Aperturas en pec deck",tags:[],sets:3,reps:"12-15",cue:"BI-SERIE con el press inclinado. Unís al frente y apretás 1s. Espalda pegada.",img:"Butterfly",alt:"Cruces en polea (crossover)",altCue:"",altImg:"Cable_Crossover"},
-   {n:"Elevación lateral en polea",tags:[],sets:3,reps:"15-20",cue:"Más volumen de hombro para la V. Una mano por vez, cruzada por delante.",img:"Cable_Seated_Lateral_Raise",alt:"Elevación lateral con mancuerna",altCue:"",altImg:"Side_Lateral_Raise"},
-   {n:"Pájaros (reverse fly)",tags:[],sets:3,reps:"15-20",cue:"Hombro posterior = postura y hombro 3D. Inclinate y abrí, no uses impulso.",img:"Reverse_Flyes",alt:"Face pull en polea",altCue:"",altImg:"Face_Pull"},
-   {n:"Fondos de tríceps",tags:[],sets:3,reps:"10-12",cue:"Torso vertical. Si no salen, usá asistencia o la alternativa con drop-set.",img:"Dips_-_Triceps_Version",alt:"Extensión de tríceps en polea (cuerda)",altCue:"Doble mecate, aumentá el rango.",altImg:"Triceps_Pushdown_-_Rope_Attachment"},
-   {n:"Rueda abdominal",tags:["core"],sets:3,reps:"8-12",cue:"Core sin engrosar cintura. Rodá sin arquear la lumbar.",img:"Ab_Roller",alt:"Plancha",altCue:"30-45s recto.",altImg:"Plank"},
-   {n:"HIIT bici o stairmaster",cardio:true,opt:true,mins:"10",cue:"Opcional. 30s fuerte / 60s suave. Solo en día de superior."}
+ {name:"Empuje",focus:"Pecho·Hombro",ex:[
+   {n:"Calentamiento de hombros",cardio:true,warm:true,mins:"5",cue:"5 min de cardio ligero + círculos de hombro y una serie de aproximación del press."},
+   {n:"Press banca con barra",tags:["fund"],sets:4,reps:"8-10",cue:"4 series: la 1ª de aproximación y las otras 3 buscando el fallo entre 8 y 10.",img:"Barbell_Bench_Press_-_Medium_Grip",alt:"Press con mancuernas",altCue:"",altImg:"Dumbbell_Bench_Press"},
+   {n:"Press inclinado en Smith",tags:["fund"],sets:3,reps:"8-10",cue:"3 series pesadas. Banco a 30°, bajá controlado.",img:"Smith_Machine_Incline_Bench_Press",alt:"Press inclinado con mancuernas",altCue:"",altImg:"Incline_Dumbbell_Press"},
+   {n:"Press en polea",tags:[],sets:3,reps:"8-10",cue:"Pecho medio. Unís al frente, apretás 1s.",img:"Cable_Crossover",alt:"Aperturas en pec deck",altCue:"",altImg:"Butterfly"},
+   {n:"Elevaciones laterales en polea",tags:[],sets:3,reps:"10-12",cue:"Hombro ancho = cintura chica. Una mano por vez, sin balanceo.",img:"Cable_Seated_Lateral_Raise",alt:"Elevación lateral con mancuerna",altCue:"",altImg:"Side_Lateral_Raise"},
+   {n:"Jalón tríceps con barra recta",tags:[],sets:2,reps:"8",cue:"2 series pesadas. Codos pegados al tronco, extendé completo.",img:"Triceps_Pushdown",alt:"Extensión con cuerda",altCue:"",altImg:"Triceps_Pushdown_-_Rope_Attachment"},
+   {n:"Crunch en polea",tags:["core"],sets:3,reps:"15",cue:"Redondeá con el abdomen, no con los brazos.",img:"Cable_Crunch",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
+   {n:"Plancha",tags:["core"],sets:3,reps:"40s",cue:"Cuerpo recto, abdomen y glúteo apretados. Anotá los segundos en 'reps'.",img:"Plank",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
+   {n:"Cardio HIIT",cardio:true,mins:"12-15",cue:"30s fuerte / 60s suave. Bici, remo o escaladora. Las piernas descansan hoy."}
  ]},
- {name:"Cuádriceps y glúteo",focus:"Glúteo",glute:true,ex:[
-   {n:"Calentamiento + activación",cardio:true,warm:true,mins:"5-8",cue:"5 min de cardio + sentadillas al peso corporal 2×15 y activación de glúteo con banda. Prepara rodilla y cadera."},
-   {n:"Sentadilla",tags:["fund"],sets:4,reps:"8-12",cue:"Bajá controlado bajo el paralelo, rodillas afuera, pecho arriba. 2 series de calentamiento antes.",img:"Barbell_Squat",alt:"Hack squat",altCue:"Más estable, mucho cuádriceps.",altImg:"Hack_Squat"},
-   {n:"Prensa de piernas",tags:["fund"],sets:4,reps:"15-15-12-10",cue:"Pies altos y anchos = más glúteo. Estilo 7x10x20 opcional: 7 abajo, 7 arriba, 7 completas para bombear.",img:"Leg_Press",alt:"Sentadilla goblet",altCue:"",altImg:"Goblet_Squat"},
-   {n:"Sentadilla búlgara",tags:["glute"],sets:3,reps:"10-12",cue:"Torso al frente para más glúteo. 10-12 por pierna.",img:"Split_Squat_with_Dumbbells",alt:"Zancada hacia atrás",altCue:"",altImg:"Dumbbell_Rear_Lunge"},
-   {n:"Sentadilla sumo con mancuerna (plié)",tags:["glute"],sets:3,reps:"15",cue:"Piernas bien abiertas, puntas afuera. Baja profundo, aductores y glúteo.",img:"Plie_Dumbbell_Squat",alt:"Sentadilla goblet",altCue:"",altImg:"Goblet_Squat"},
-   {n:"Extensión de cuádriceps",tags:[],sets:3,reps:"12-15",cue:"DROP-SET en la última. Apretá arriba 1s, bajá lento.",img:"Leg_Extensions",alt:"Sentadilla sissy",altCue:"",altImg:"Weighted_Sissy_Squat"},
-   {n:"Curl femoral sentado",tags:[],sets:3,reps:"12-15",cue:"Para equilibrar la pierna. Apretá abajo, controlá la subida.",img:"Seated_Leg_Curl",alt:"Curl femoral tumbado",altCue:"",altImg:"Lying_Leg_Curls"},
-   {n:"Hip thrust (extra glúteo)",tags:["glute"],sets:3,reps:"12-15",cue:"Refuerzo de glúteo para cerrar el día de pierna.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo",altCue:"",altImg:"Barbell_Glute_Bridge"},
-   {n:"Elevación de gemelos",tags:[],sets:3,reps:"15+20",cue:"15 reps muy lentas + 20 rápidas de bombeo. Rango completo.",img:"Calf_Press_On_The_Leg_Press_Machine",alt:"Gemelo de pie",altCue:"",altImg:"Standing_Calf_Raises"},
-   {n:"Rueda abdominal o crunch en polea",tags:["core"],sets:3,reps:"12-15",cue:"Sin arquear la lumbar. Controlá la bajada.",img:"Ab_Roller",alt:"Crunch en polea",altCue:"",altImg:"Cable_Crunch"},
-   {n:"Bicicleta en el aire (air bike)",tags:["core"],sets:3,reps:"40s",cue:"Codo a rodilla contraria, extendé bien la pierna. Anotá los segundos en 'reps'.",img:"Air_Bike",alt:"Plancha",altCue:"",altImg:"Plank"},
-   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"En ayunas es ideal. Exhalá todo el aire y meté la panza hacia adentro y arriba; aguantá 15-20 seg respirando suave. Afina la cintura sin engrosarla. Anotá los segundos en 'reps'.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
-   {n:"Caminata inclinada (LISS)",cardio:true,mins:"15-20",cue:"Cierra sin fatigar las piernas."}
+ {name:"Tirón",focus:"Espalda·Bíceps",ex:[
+   {n:"Dominadas",tags:["fund"],sets:4,reps:"8-12",cue:"4 series, las 2 últimas al fallo entre 8 y 12. Asistida si hace falta.",img:"Pullups",alt:"Jalón al pecho",altCue:"",altImg:"Full_Range-Of-Motion_Lat_Pulldown"},
+   {n:"Remo en T",tags:["fund"],sets:3,reps:"8-10",cue:"3 series pesadas. Llevá el codo atrás, apretá la espalda.",img:"T-Bar_Row",alt:"Remo con mancuerna a una mano",altCue:"",altImg:"One-Arm_Dumbbell_Row"},
+   {n:"Encogimientos (trapecio)",tags:[],sets:3,reps:"12-14",cue:"Subí los hombros a las orejas, pausá arriba. Sin rotar.",img:"Dumbbell_Shrug",alt:"Encogimiento con barra",altCue:"",altImg:"Barbell_Shrug"},
+   {n:"Pull over con barra recta",tags:[],sets:3,reps:"8-10",cue:"Aísla el dorsal (ancho de espalda). Brazos casi rectos, arco amplio.",img:"Straight-Arm_Pulldown",alt:"Pullover con mancuerna",altCue:"",altImg:"Straight-Arm_Dumbbell_Pullover"},
+   {n:"Bíceps con mancuerna",tags:[],sets:4,reps:"8-12",cue:"Codos en línea con el hombro, sin balanceo.",img:"Dumbbell_Bicep_Curl",alt:"Curl en banco Scott",altCue:"",altImg:"Preacher_Curl"},
+   {n:"Bíceps braquial con mancuerna",tags:[],sets:3,reps:"8-10",cue:"Agarre neutro (martillo), codos pegados.",img:"Hammer_Curls",alt:"Curl martillo cruzado",altCue:"",altImg:"Cross_Body_Hammer_Curl"},
+   {n:"Elevación de piernas en banca",tags:["core"],sets:3,reps:"15",cue:"Agarrate a los lados, subí con el abdomen bajo.",img:"Flat_Bench_Lying_Leg_Raise",alt:"Elevación colgado",altCue:"",altImg:"Hanging_Leg_Raise"},
+   {n:"Plancha lateral",tags:["core"],sets:3,reps:"30s c/lado",cue:"Isométrico sin peso: define los oblicuos sin engrosar la cintura.",img:"Side_Bridge",alt:"Plancha",altCue:"",altImg:"Plank"},
+   {n:"Cardio LISS",cardio:true,mins:"15-20",cue:"~120-130 ppm."}
  ]},
- {name:"Superior — jalón",focus:"V-taper",ex:[
-   {n:"Calentamiento + face pull banda",cardio:true,warm:true,mins:"5",cue:"5 min de cardio ligero + face pull con banda 2×20 para activar espalda alta y hombro posterior."},
-   {n:"Jalón al pecho, agarre ancho",tags:["fund"],sets:4,reps:"10-12",cue:"Clave para la V. Codos hacia abajo, pecho arriba, sin balanceo. 2 series de calentamiento antes.",img:"Full_Range-Of-Motion_Lat_Pulldown",alt:"Dominadas asistidas",altCue:"",altImg:"Band_Assisted_Pull-Up"},
-   {n:"Pullover en polea (brazo recto)",tags:[],sets:3,reps:"12-15",cue:"Aísla el dorsal (ancho de espalda). Brazos casi rectos, arco de arriba al muslo.",img:"Straight-Arm_Pulldown",alt:"Pullover con mancuerna",altCue:"",altImg:"Straight-Arm_Dumbbell_Pullover"},
-   {n:"Jalón cerrado supino",tags:[],sets:3,reps:"12",cue:"Palmas hacia vos, codos pegados al tronco, halá al pecho. Pega más a la parte baja del dorsal.",img:"Close-Grip_Front_Lat_Pulldown",alt:"Remo sentado en polea",altCue:"",altImg:"Seated_Cable_Rows"},
-   {n:"Remo con mancuerna a una mano",tags:["fund"],sets:3,reps:"10-12",cue:"Apoyado en banco, llevá el codo atrás y arriba. Grosor de espalda.",img:"One-Arm_Dumbbell_Row",alt:"Remo sentado en polea",altCue:"",altImg:"Seated_Cable_Rows"},
-   {n:"Face pull",tags:[],sets:3,reps:"15-20",cue:"Tirá hacia la cara, codos altos, abrí al final. Hombro sano y postura.",img:"Face_Pull",alt:"Pájaros (reverse fly)",altCue:"",altImg:"Reverse_Flyes"},
-   {n:"Curl de bíceps con mancuernas",tags:[],sets:3,reps:"18-15-12",cue:"BI-SERIE con el martillo. Aumentás peso cada serie, sin balanceo.",img:"Dumbbell_Bicep_Curl",alt:"Curl en banco Scott (preacher)",altCue:"",altImg:"Preacher_Curl"},
-   {n:"Curl martillo",tags:[],sets:3,reps:"8+8",cue:"8 completas + 8 cortas de arriba al medio. Agarre neutro, codos pegados.",img:"Hammer_Curls",alt:"Curl martillo cruzado",altCue:"",altImg:"Cross_Body_Hammer_Curl"},
-   {n:"Elevación de piernas colgado",tags:["core"],sets:3,reps:"10-15",cue:"Abdomen bajo. Subí sin balanceo, bajá lento.",img:"Hanging_Leg_Raise",alt:"Elevación de piernas tumbado",altCue:"",altImg:"Flat_Bench_Lying_Leg_Raise"},
-   {n:"HIIT bici o stairmaster",cardio:true,opt:true,mins:"10",cue:"Opcional. 30s fuerte / 60s suave."}
+ {name:"Cuádriceps + Gemelos",focus:"Pierna",ex:[
+   {n:"Calentamiento",cardio:true,warm:true,mins:"10",cue:"10 min: cardio + sentadillas al peso corporal 2×15. Prepara rodilla y cadera."},
+   {n:"Sentadilla Smith",tags:["fund"],sets:4,reps:"8-10",cue:"Al fallo entre 8 y 10. 1 serie de aproximación antes. Bajá bajo el paralelo.",img:"Smith_Machine_Squat",alt:"Sentadilla hack",altCue:"",altImg:"Hack_Squat"},
+   {n:"Sentadilla péndulo o hack",tags:["fund"],sets:4,reps:"10",cue:"4 series pesadas de 10. Mucho cuádriceps.",img:"Hack_Squat",alt:"Prensa de piernas",altCue:"",altImg:"Leg_Press"},
+   {n:"Aductores en máquina",tags:[],sets:3,reps:"8-10",cue:"Cierra con control.",img:"Thigh_Adductor",alt:"Aductor con banda",altCue:"",altImg:null},
+   {n:"Sillón de cuádriceps (extensión)",tags:[],sets:3,reps:"8-12",cue:"Apretá arriba 1s, bajá lento. Drop-set en la última si querés.",img:"Leg_Extensions",alt:"Sentadilla sissy",altCue:"",altImg:"Weighted_Sissy_Squat"},
+   {n:"Abducción de cadera",tags:["glute"],sets:3,reps:"15-20",cue:"EXTRA de glúteo. Inclinate al frente, buscá el ardor en el glúteo medio.",img:null,alt:"Abducción con banda",altCue:"",altImg:null},
+   {n:"Gemelos en prensa o Smith",tags:[],sets:3,reps:"10-12",cue:"Rango completo, estirá bien abajo y apretá arriba.",img:"Calf_Press_On_The_Leg_Press_Machine",alt:"Gemelo de pie",altCue:"",altImg:"Standing_Calf_Raises"},
+   {n:"Rueda abdominal o crunch",tags:["core"],sets:3,reps:"12-15",cue:"Sin arquear la lumbar. Controlá la bajada.",img:"Ab_Roller",alt:"Crunch en polea",altCue:"",altImg:"Cable_Crunch"},
+   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"Meté la panza adentro y arriba, aguantá 15-20 seg. Afina la cintura.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
+   {n:"Cardio LISS",cardio:true,mins:"15-20",cue:"~120-130 ppm. Cierra sin fatigar las piernas."}
+ ]},
+ {name:"Tren superior / Brazos",focus:"Upper",ex:[
+   {n:"Calentamiento de hombros",cardio:true,warm:true,mins:"8",cue:"8 min: cardio + movilidad de hombro y una serie de aproximación."},
+   {n:"Press militar en Smith",tags:["fund"],sets:4,reps:"8-10",cue:"4 series, las 2 últimas pesadas 8-10. Subí sin arquear.",img:"Smith_Machine_Overhead_Shoulder_Press",alt:"Press militar con mancuernas",altCue:"",altImg:"Dumbbell_Shoulder_Press"},
+   {n:"Fondos con peso",tags:["fund"],sets:3,reps:"8-10",cue:"Torso vertical. Agregá disco o cinturón si salen fáciles.",img:"Dips_-_Triceps_Version",alt:"Extensión de tríceps en polea",altCue:"",altImg:"Triceps_Pushdown_-_Rope_Attachment"},
+   {n:"Bíceps con barra Z",tags:[],sets:3,reps:"8-10",cue:"Codos pegados, subí sin balancear el cuerpo.",img:"Barbell_Curl",alt:"Curl con mancuernas",altCue:"",altImg:"Dumbbell_Bicep_Curl"},
+   {n:"Laterales en polea",tags:[],sets:3,reps:"8-10",cue:"Hombro ancho. Una mano por vez, cruzada por delante.",img:"Cable_Seated_Lateral_Raise",alt:"Elevación lateral con mancuerna",altCue:"",altImg:"Side_Lateral_Raise"},
+   {n:"Jalón tríceps unilateral",tags:[],sets:2,reps:"10",cue:"Una mano por vez, extendé completo apretando el tríceps.",img:"Triceps_Pushdown_-_Rope_Attachment",alt:"Patada de tríceps",altCue:"",altImg:"Tricep_Dumbbell_Kickback"},
+   {n:"Bíceps braquial con mancuerna",tags:[],sets:3,reps:"8-10",cue:"Agarre martillo, codos pegados.",img:"Hammer_Curls",alt:"Curl martillo cruzado",altCue:"",altImg:"Cross_Body_Hammer_Curl"},
+   {n:"Crunch + elevación de piernas (superserie)",tags:["core"],sets:3,reps:"15+15",cue:"15 crunch + 15 elevación de piernas seguidas, sin descanso.",img:"Cable_Crunch",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
+   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"Meté la panza adentro y arriba, aguantá. Afina la cintura.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
+   {n:"Cardio LISS",cardio:true,mins:"15-20",cue:"~120-130 ppm."}
  ]},
  {name:"Glúteo — bombeo",focus:"Glúteo",glute:true,ex:[
-   {n:"Calentamiento + activación de glúteo",cardio:true,warm:true,mins:"5-8",cue:"5 min de cardio + puente y abducción con banda 2×20. Hoy es bombeo: prepara bien el glúteo."},
-   {n:"Hip thrust",tags:["fund","glute"],sets:4,reps:"10-15",cue:"Más reps y bombeo. Pausá arriba, control total.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"",altImg:"Barbell_Glute_Bridge"},
+   {n:"Calentamiento + activación de glúteo (banda)",cardio:true,warm:true,mins:"5-8",cue:"5 min de cardio + puente y abducción con banda 2×20. Hoy es bombeo: prepará bien el glúteo."},
+   {n:"Hip thrust",tags:["fund","glute"],sets:4,reps:"10-15",cue:"Más reps y bombeo que el lunes. Pausá arriba, control total apretando el glúteo.",img:"Barbell_Hip_Thrust",alt:"Puente de glúteo con barra",altCue:"",altImg:"Barbell_Glute_Bridge"},
    {n:"Abducción de cadera (piernas arriba)",tags:["glute"],sets:4,reps:"15-20",cue:"Inclinate al frente, buscá el ardor en el glúteo medio. Última serie al fallo.",img:null,alt:"Abducción con banda",altCue:"",altImg:null},
-   {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"Estirá bien atrás y arriba. 12-15 por pierna.",img:"One-Legged_Cable_Kickback",alt:"Patada en máquina",altCue:"",altImg:"Glute_Kickback"},
-   {n:"RDL con mancuernas",tags:[],sets:3,reps:"12-15",cue:"Bisagra de cadera, isquios y glúteo. Espalda recta.",img:"Romanian_Deadlift",alt:"Good morning",altCue:"",altImg:"Good_Morning"},
-   {n:"Sentadilla sumo con mancuerna (plié)",tags:["glute"],sets:3,reps:"15",cue:"Abrí bien las piernas, baja profundo. Aductores y glúteo.",img:"Plie_Dumbbell_Squat",alt:"Sentadilla goblet",altCue:"",altImg:"Goblet_Squat"},
-   {n:"Hiperextensión (glúteo/lumbar)",tags:["glute"],sets:3,reps:"15",cue:"Apretá glúteo arriba. Con disco al pecho si querés más carga.",img:"Hyperextensions_Back_Extensions",alt:"Hiperextensión inversa",altCue:"",altImg:"Reverse_Hyperextension"},
+   {n:"Patada de glúteo en polea",tags:["glute"],sets:3,reps:"12-15",cue:"Estirá bien atrás y arriba, sin arquear la espalda. 12-15 por pierna.",img:"One-Legged_Cable_Kickback",alt:"Patada en máquina",altCue:"",altImg:"Glute_Kickback"},
+   {n:"RDL con mancuernas",tags:[],sets:3,reps:"12-15",cue:"Bisagra de cadera: isquio y glúteo. Espalda recta, bajá sintiendo el estiramiento.",img:"Romanian_Deadlift",alt:"Good morning",altCue:"",altImg:"Good_Morning"},
+   {n:"Sentadilla sumo con mancuerna (plié)",tags:["glute"],sets:3,reps:"15",cue:"Piernas bien abiertas, puntas afuera. Baja profundo: aductores y glúteo.",img:"Plie_Dumbbell_Squat",alt:"Sentadilla goblet",altCue:"",altImg:"Goblet_Squat"},
+   {n:"Hiperextensión (glúteo/lumbar)",tags:["glute"],sets:3,reps:"15",cue:"Redondeá un poco arriba y apretá glúteo, no arquees la lumbar. Disco al pecho si querés más carga.",img:"Hyperextensions_Back_Extensions",alt:"Hiperextensión inversa",altCue:"",altImg:"Reverse_Hyperextension"},
    {n:"Puente de glúteo (finisher)",tags:["glute"],sets:2,reps:"20-25",cue:"Al fallo. Apretá arriba en cada rep para cerrar quemando.",img:"Barbell_Glute_Bridge",alt:"Puente a una pierna",altCue:"",altImg:"Single_Leg_Glute_Bridge"},
-   {n:"Plancha",tags:["core"],sets:3,reps:"30-45s",cue:"Cuerpo recto, glúteo y abdomen apretados. Anotá los segundos en 'reps'.",img:"Plank",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
-   {n:"Caminata inclinada (LISS)",cardio:true,mins:"20-25",cue:"Un poco más larga hoy. Ritmo cómodo."}
- ]},
- {name:"Cardio y core",focus:"Ligero",ex:[
-   {n:"Cardio moderado",cardio:true,mins:"25-35",cue:"Bici, elíptica o caminata rápida. Si el cuerpo pide descanso total, tomalo."},
-   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"Meté la panza como si te abrocharas un pantalón apretado, aguantá. Afina la cintura.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
-   {n:"Elevación de piernas colgado",tags:["core"],sets:3,reps:"12",cue:"Abdomen bajo, sin balanceo.",img:"Hanging_Leg_Raise",alt:"Elevación tumbado",altCue:"",altImg:"Flat_Bench_Lying_Leg_Raise"},
-   {n:"Plancha",tags:["core"],sets:3,reps:"45s",cue:"Cuerpo recto, todo apretado.",img:"Plank",alt:"",altCue:"",altImg:null},
-   {n:"Movilidad de cadera",cardio:true,opt:true,mins:"5-10",cue:"Estiramientos de cadera y flexores. Ayuda al glúteo y a la postura."}
+   {n:"Vacío abdominal",tags:["core"],sets:3,reps:"15-20s",cue:"Meté la panza adentro y arriba, aguantá 15-20 seg. Afina la cintura.",img:null,alt:"Plancha",altCue:"",altImg:"Plank"},
+   {n:"Plancha",tags:["core"],sets:3,reps:"40s",cue:"Cuerpo recto, glúteo y abdomen apretados. Anotá los segundos en 'reps'.",img:"Plank",alt:"Rueda abdominal",altCue:"",altImg:"Ab_Roller"},
+   {n:"Cardio LISS",cardio:true,mins:"20-25",cue:"Un poco más larga hoy. Ritmo cómodo, ~120-130 ppm."}
  ]}
 ];
 var WD=["Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -458,7 +458,7 @@ function getDraft(day){
 }
 
 function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function dayForDate(d){var skips=DB.skips||{},wm=(d.getDay()+6)%7,w=0,result=-1;for(var i=0;i<=wm;i++){var dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(wm-i));var val;if(skips[ymd(dd)])val=-1;else if(w<6){val=w;w++;}else val=-1;if(i===wm)result=val;}return result;}
+function dayForDate(d){var skips=DB.skips||{},wm=(d.getDay()+6)%7,w=0,result=-1;for(var i=0;i<=wm;i++){var dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(wm-i));var val;if(skips[ymd(dd)])val=-1;else if(w<PLAN.length){val=w;w++;}else val=-1;if(i===wm)result=val;}return result;}
 function todayDay(){return dayForDate(new Date());}
 var cur=todayDay();
 var hintDismissed=false;
@@ -468,9 +468,16 @@ function esc(s){return (s==null?"":""+s).replace(/&/g,"&amp;").replace(/</g,"&lt
 function shot(img,cap,isAlt){if(!img)return "";return '<div class="shot'+(isAlt?' altshot':'')+'"><img loading="lazy" src="'+IMGBASE+img+'/0.jpg" onerror="this.parentNode.style.display=\'none\'"><div class="cap">'+cap+'</div></div>';}
 function shot2(img){if(!img)return "";return shot(img,"Inicio",false)+'<div class="shot"><img loading="lazy" src="'+IMGBASE+img+'/1.jpg" onerror="this.parentNode.style.display=\'none\'"><div class="cap">Final</div></div>';}
 
+function estMin(ex){
+  var s=''+(ex.mins||''),m=s.match(/(\d+)\s*-\s*(\d+)/)||s.match(/(\d+)/);
+  if(ex.mins&&m)return m[2]?Math.round((+m[1]+ +m[2])/2):+m[1];
+  if(ex.cardio||ex.warm)return 5;
+  if(ex.tags&&ex.tags.indexOf('core')>=0)return 4;
+  var sets=ex.sets||3,heavy=/muerto|sentadilla|dominad|press banca|press militar|press inclinado|remo|hip thrust|fondos|prensa/i.test(ex.n);
+  return Math.max(3,Math.round(sets*(0.9+(heavy?2.0:1.25))));
+}
 function renderTabs(){
   var h="";for(var i=0;i<PLAN.length;i++){h+='<button class="tab '+(PLAN[i].glute?'glute ':'')+(i===cur?'active':'')+'" data-day="'+i+'"><span class="dd">'+WD[i]+'</span><span class="ff">'+esc(PLAN[i].focus)+'</span></button>';}
-  h+='<button class="tab nutritab'+(cur==="nutri"?' active':'')+'" data-day="nutri"><span class="dd">🍽️</span><span class="ff">Nutrición</span></button>';
   h+='<button class="tab caltab'+(cur==="cal"?' active':'')+'" data-day="cal"><span class="dd">📅</span><span class="ff">Calendario</span></button>';
   document.getElementById("tabs").innerHTML=h;
 }
@@ -901,7 +908,8 @@ function render(){
   if(cur<0){app.innerHTML='<div class="rest-screen"><h2>Domingo</h2><p>Día de descanso. Recuperá, dormí bien y comé tu proteína.<br>Si querés entrenar igual, elegí un día arriba.</p></div>';updateProgress();return;}
   var day=PLAN[cur],list=dayList(cur),draft=getDraft(cur);
   var hintHtml=hintDismissed?'':'<div class="hint" id="hint"><span>💡</span><div>Tocá un ejercicio para ver fotos y la alternativa. Anotá peso y reps, marcá cada serie. Abajo del todo podés <b>agregar</b> ejercicios, y dentro de cada uno hay botón para <b>eliminar</b>.</div><button class="x" id="hintX">✕</button></div>';
-  var h='<div class="dayhead"><div class="k">'+WD[cur]+' · Enfoque '+esc(day.focus)+'</div><h2>'+esc(day.name)+'</h2>'+hintHtml+'</div>';
+  var estTot=list.reduce(function(s,ex){return s+estMin(ex);},0);
+  var h='<div class="dayhead"><div class="k">'+WD[cur]+' · Enfoque '+esc(day.focus)+' · ~'+estTot+' min estimado</div><h2>'+esc(day.name)+'</h2>'+hintHtml+'</div>';
 
   list.forEach(function(ex,i){
     var st=draft[ex.id],done=exDone(ex,st);
@@ -911,6 +919,7 @@ function render(){
     if(ex.warm)badges+='<span class="b warm">Calentamiento</span>';
     if(ex.cardio&&!ex.warm)badges+='<span class="b card">Cardio</span>';
     badges+='<span class="b tgt">'+(ex.cardio?esc(ex.mins)+' min':(ex.sets||3)+' × '+esc(ex.reps))+'</span>';
+    badges+='<span class="b est">~'+estMin(ex)+' min</span>';
 
     h+='<div class="ex'+(done?' done':'')+(st.open?' open':'')+'" data-exid="'+ex.id+'">';
     h+='<div class="exhead" data-role="toggle" data-ex="'+ex.id+'"><div class="num">'+(i+1)+'</div><div class="exmeta"><div class="exname">'+esc(ex.n)+'</div><div class="badges">'+badges+'</div></div><div class="chev">▾</div></div>';
