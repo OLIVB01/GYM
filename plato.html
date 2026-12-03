@@ -76,6 +76,20 @@
   .fb{font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}
   .fb:active{transform:scale(.97)}
 
+  .mealcard{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+  .mealcard.on{border-color:var(--verdura);background:rgba(76,163,87,.05)}
+  .mplatewrap{flex:0 0 auto}
+  .mplate{width:86px;height:86px;display:block}
+  .mealinfo{flex:1;min-width:0}
+  .mealtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .mealname{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px}
+  .mealinfo .kc{font-family:'Space Mono',monospace;font-size:12px;color:var(--proteina);font-weight:700}
+  .mealdist{display:flex;flex-wrap:wrap;gap:4px 10px;margin:5px 0 2px}
+  .mdchip{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+  .mdchip .d{width:8px;height:8px;border-radius:3px}
+  .mealinfo .items{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .mealbtn{margin-top:9px;width:100%;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:9px;cursor:pointer}
+  .mealcard.on .mealbtn{background:var(--verdura)}
   .meal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;display:flex;gap:12px;align-items:flex-start}
   .meal.on{border-color:var(--done);background:rgba(46,158,107,.06)}
   .chk{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--muted2);background:#fff;color:transparent;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
@@ -360,23 +374,27 @@ function verdict(cat,tot){
 }
 
 // ---------- render: PLATO ----------
+function mealCat(meal){const c={verdura:0,proteina:0,carbo:0,fruta:0,grasa:0};meal.items.forEach(it=>{if(it.cat)c[it.cat]++});return c;}
+function mealPlate(meal,eaten){
+  const cx=60,cy=60,r=48,cat=mealCat(meal),tot=CORDER.reduce((s,k)=>s+cat[k],0);
+  let svg=`<svg viewBox="0 0 120 120" class="mplate">`;
+  svg+=`<circle cx="${cx}" cy="${cy}" r="${r+6}" fill="#fff" stroke="#E4E7DE" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#F7F8F3"/>`;
+  let a=-90;const op=eaten?1:.2;
+  CORDER.forEach(k=>{if(!cat[k])return;const sweep=cat[k]/tot*360,a2=a+sweep;svg+=wedge(cx,cy,r,a,a2,CATS[k].color,op);a=a2;});
+  if(eaten){svg+=`<circle cx="${cx}" cy="${cy}" r="${r*.32}" fill="#fff"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="24" font-weight="700" fill="#2E9E6B">✓</text>`;}
+  return svg+`</svg>`;
+}
 function renderPlato(){
-  const t=totals();
-  let h=`<h2 class="title">Tu plato de hoy</h2><div class="sub">Mitad verduras, un cuarto proteína, un cuarto carbo — esa es la meta visual.</div>`;
-  h+=`<div class="platewrap">${plateSVG(t.cat,t.tot)}</div>`;
-  h+=`<div class="verdict">${verdict(t.cat,t.tot)}</div>`;
-  h+=`<div class="legend">`+CORDER.map(k=>{const pct=t.tot?Math.round(t.cat[k]/t.tot*100):0;return`<div class="lg"><span class="sw" style="background:${CATS[k].color}"></span><span class="nm">${CATS[k].name}</span><span class="mt"><b>${t.cat[k]}</b> · ${pct}% <span style="color:var(--muted2)">(meta ${TARGET[k]}%)</span></span></div>`}).join('')+`</div>`;
-  // macros toward plan
+  const t=totals(),f=food();
+  let h=`<h2 class="title">Tus platos de hoy</h2><div class="sub">Un plato por comida. Marcá cada una al comerla y se llena con su distribución (mitad verduras, un cuarto proteína, un cuarto carbo).</div>`;
   const m=[['Calorías',Math.round(t.kcal),MT.kcal,'var(--ink)'],['Proteína',Math.round(t.P),MT.p,'var(--proteina)'],['Carbos',Math.round(t.C),MT.c,'var(--carbo)'],['Grasa',Math.round(t.G),MT.g,'var(--grasa)']];
-  h+=`<div class="sec">Tu plan diario (Santiago)</div><div class="macros">`+m.map(x=>{const pct=Math.min(100,Math.round(x[1]/x[2]*100));return`<div class="mc"><div class="v">${x[1]}<span style="color:var(--muted2);font-size:11px">/${x[2]}</span></div><div class="l">${x[0]}</div><div class="track"><div class="fill" style="width:${pct}%;background:${x[3]}"></div></div></div>`}).join('')+`</div>`;
-  // plan meals
-  const f=food();
-  h+=`<div class="sec">Plan de hoy · marcá lo que comiste</div>`;
-  MEALS.forEach(mm=>{const on=!!f.meals[mm.id];h+=`<div class="meal ${on?'on':''}"><button class="chk" data-meal="${mm.id}">✓</button><div class="mi"><div class="mt2">${mm.t} <span class="kc">${mm.kcal} kcal</span></div><div class="items">`+mm.items.map(it=>`${it.cat?`<span class="d" style="background:${CATS[it.cat].color}"></span>`:''}${esc(it.n)}`).join(' · ')+`</div></div></div>`});
-  // quick add
+  h+=`<div class="macros">`+m.map(x=>{const pct=Math.min(100,Math.round(x[1]/x[2]*100));return`<div class="mc"><div class="v">${x[1]}<span style="color:var(--muted2);font-size:11px">/${x[2]}</span></div><div class="l">${x[0]}</div><div class="track"><div class="fill" style="width:${pct}%;background:${x[3]}"></div></div></div>`}).join('')+`</div>`;
+  const done=MEALS.filter(mm=>f.meals[mm.id]).length;
+  h+=`<div class="sec">Plan de hoy · ${done}/${MEALS.length} comidas</div>`;
+  MEALS.forEach(mm=>{const on=!!f.meals[mm.id],cat=mealCat(mm);
+    h+=`<div class="mealcard ${on?'on':''}"><div class="mplatewrap">${mealPlate(mm,on)}</div><div class="mealinfo"><div class="mealtop"><span class="mealname">${mm.t}</span><span class="kc">${mm.kcal} kcal</span></div><div class="mealdist">`+CORDER.filter(k=>cat[k]).map(k=>`<span class="mdchip"><span class="d" style="background:${CATS[k].color}"></span>${cat[k]} ${CATS[k].name}</span>`).join('')+`</div><div class="items">`+mm.items.map(it=>esc(it.n)).join(' · ')+`</div><button class="mealbtn ${on?'on':''}" data-meal="${mm.id}">${on?'✓ Registrada — tocá para desmarcar':'Marcar como comida'}</button></div></div>`;});
   h+=`<div class="sec">Agregar algo más</div><div class="catrow">`+CORDER.map(k=>`<button class="catchip ${selCat===k?'sel':''}" data-cat="${k}" style="${selCat===k?`background:${CATS[k].color};border-color:${CATS[k].color}`:''}">${CATS[k].emoji} ${CATS[k].name}</button>`).join('')+`</div>`;
   if(selCat){h+=`<div class="foodlist">`+QUICK[selCat].map((fd,i)=>`<button class="fb" data-add="${selCat}:${i}">${esc(fd[0])}</button>`).join('')+`</div>`}
-  // today log
   h+=`<div class="sec">Registro de hoy</div>`;
   if(!f.log.length)h+=`<div class="empty">Lo que agregues aparte del plan aparece acá.</div>`;
   f.log.forEach(it=>{h+=`<div class="logitem"><span class="d" style="background:${it.cat?CATS[it.cat].color:'#ccc'}"></span><span class="n">${esc(it.name)}</span><span class="m">${Math.round(it.p*4+it.c*4+it.g*9)} kcal</span><button class="x" data-del="${it.id}">🗑</button></div>`});
